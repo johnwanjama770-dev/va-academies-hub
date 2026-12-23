@@ -1,6 +1,6 @@
 # VA Academies Hub
 
-**10 Free, Self-Paced Virtual Assistant Career Tracks · 80 Modules · 320 SOP Lessons · QR-Verified Certificates**
+**12 Free, Self-Paced Virtual Assistant Career Tracks · 96 Modules · 384 SOP Lessons · QR-Verified Certificates**
 
 - **Live Portal:** https://vaacademieshub.github.io/va-academies-hub/
 - **Certificate Verification:** https://vaacademieshub.github.io/va-academies-hub/verify.html
@@ -17,5 +17,7 @@
 8. **LexDesk Academy** — Legal Virtual Assistant Mastery
 9. **TalentOps Academy** — HR & Recruiting Coordinator Mastery
 10. **GrowthOps Academy** — Marketing & CRM Automation Mastery
+11. **AutoAI Academy** — AI & Workflow Automation VA Mastery *(New)*
+12. **LeadOps Academy** — Lead Generation & Outbound Sales VA Mastery *(New)*
 
-All tracks include interactive practice labs, 80%-gated quizzes, 20-question Final Comprehensive Exams, curated official Resource Libraries, Midnight Studio Dark Mode with a synced Light/Dark toggle, and QR-verified Certificates of Completion.
+All 12 tracks include interactive practice labs, 80%-gated quizzes, 20-question Final Comprehensive Exams, curated official Resource Libraries, Midnight Studio Dark Mode with a synced Light/Dark toggle, and QR-verified Certificates of Completion with one-click **Copy Verify Link** and **Add to LinkedIn** buttons.
