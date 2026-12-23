@@ -3928,14 +3928,17 @@ function renderCertificateCard() {
   const displayName = (state.learnerName || '').trim() || 'Your Full Name';
   return `
     <div class="space-y-4">
-      <div class="no-print bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex-1">
-          <label for="cert-name-input" class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">Enter Your Full Name for the Certificate</label>
-          <input id="cert-name-input" type="text" value="${escapeHtml(state.learnerName)}" oninput="updateCertLive()" placeholder="e.g., Jordan Taylor" class="w-full max-w-md px-3.5 py-2 rounded-lg border border-amber-300 bg-white text-sm font-semibold text-slate-900 outline-none focus:border-amber-600" />
+      <div class="no-print bg-amber-50 border border-amber-200 rounded-xl p-5 space-y-4">
+        <div class="w-full">
+          <label for="cert-name-input" class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">1. Enter Your Full Name for the Certificate</label>
+          <input id="cert-name-input" type="text" value="${escapeHtml(state.learnerName)}" oninput="updateCertLive()" placeholder="Type your full name (e.g., Jordan Taylor)" class="w-full px-4 py-2.5 rounded-lg border border-amber-300 bg-white text-base font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-600" />
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <label class="flex items-start gap-2 text-xs text-slate-600 mt-2 mb-2 cursor-pointer no-print"><input id="certConsentChk" type="checkbox" class="mt-0.5 accent-amber-600" /><span>I consent to saving my name, Credential ID, academy, score, and date in the public Google Sheets verification registry so employers can verify it. (Optional — you can still print/save a local PDF without registering.)</span></label>
-<button onclick="registerCertOnline(true)" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Save &amp; Register Name</button>
+        <label for="certConsentChk" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-amber-200 text-xs sm:text-sm leading-relaxed text-slate-900 cursor-pointer">
+          <input id="certConsentChk" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-emerald-600" />
+          <span><strong>2. Registry consent:</strong> I consent to saving my name, Credential ID, academy, score, and issue date in the public Google Sheets verification registry so employers can verify it immediately. <em>(Optional — you can still download a local PDF without registering.)</em></span>
+        </label>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="registerCertOnline(true)" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">&#10003; 3. Save &amp; Register to Sheet</button>
           <button onclick="openVerifyModal()" class="px-4 py-2 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100">Verify ID</button>
           <button type="button" onclick="navigator.clipboard.writeText(getVerificationUrl()).then(()=>alert('Verification link copied!')).catch(()=>prompt('Copy verification link:', getVerificationUrl()))" class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs font-bold hover:bg-slate-100">🔗 Copy Verify Link</button>
           <a href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent('Construction Administration Mastery')}&organizationName=${encodeURIComponent('VA Academies Hub')}&issueYear=${new Date().getFullYear()}&issueMonth=${new Date().getMonth() + 1}&certUrl=${encodeURIComponent(verifyUrl)}&certId=${encodeURIComponent(state.certId)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#0a66c2] hover:bg-[#004182] text-white text-xs font-bold inline-flex items-center gap-1.5">in Add to LinkedIn</a>
@@ -6360,14 +6363,17 @@ function renderCertificateCard() {
   const displayName = (state.learnerName || '').trim() || 'Your Full Name';
   return `
     <div class="space-y-4">
-      <div class="no-print bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex-1">
-          <label for="cert-name-input" class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">Enter Your Full Name for the Certificate</label>
-          <input id="cert-name-input" type="text" value="${escapeHtml(state.learnerName)}" oninput="updateCertLive()" placeholder="e.g., Jordan Taylor" class="w-full max-w-md px-3.5 py-2 rounded-lg border border-emerald-300 bg-white text-sm font-semibold text-slate-900 outline-none focus:border-emerald-600" />
+      <div class="no-print bg-emerald-50 border border-emerald-200 rounded-xl p-5 space-y-4">
+        <div class="w-full">
+          <label for="cert-name-input" class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1.5">1. Enter Your Full Name for the Certificate</label>
+          <input id="cert-name-input" type="text" value="${escapeHtml(state.learnerName)}" oninput="updateCertLive()" placeholder="Type your full name (e.g., Jordan Taylor)" class="w-full px-4 py-2.5 rounded-lg border border-emerald-300 bg-white text-base font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-600" />
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <label class="flex items-start gap-2 text-xs text-slate-600 mt-2 mb-2 cursor-pointer no-print"><input id="certConsentChk" type="checkbox" class="mt-0.5 accent-amber-600" /><span>I consent to saving my name, Credential ID, academy, score, and date in the public Google Sheets verification registry so employers can verify it. (Optional — you can still print/save a local PDF without registering.)</span></label>
-<button onclick="registerCertOnline(true)" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Save &amp; Register Name</button>
+        <label for="certConsentChk" class="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-emerald-200 text-xs sm:text-sm leading-relaxed text-slate-900 cursor-pointer">
+          <input id="certConsentChk" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-emerald-600" />
+          <span><strong>2. Registry consent:</strong> I consent to saving my name, Credential ID, academy, score, and issue date in the public Google Sheets verification registry so employers can verify it immediately. <em>(Optional — you can still download a local PDF without registering.)</em></span>
+        </label>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="registerCertOnline(true)" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">&#10003; 3. Save &amp; Register to Sheet</button>
           <button onclick="openVerifyModal()" class="px-4 py-2 rounded-lg bg-white border border-emerald-300 text-emerald-900 text-xs font-bold hover:bg-emerald-100">Verify ID</button>
           <button type="button" onclick="navigator.clipboard.writeText(getVerificationUrl()).then(()=>alert('Verification link copied!')).catch(()=>prompt('Copy verification link:', getVerificationUrl()))" class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs font-bold hover:bg-slate-100">🔗 Copy Verify Link</button>
           <a href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent('Executive Virtual Assistant Mastery')}&organizationName=${encodeURIComponent('VA Academies Hub')}&issueYear=${new Date().getFullYear()}&issueMonth=${new Date().getMonth() + 1}&certUrl=${encodeURIComponent(verifyUrl)}&certId=${encodeURIComponent(state.certId)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#0a66c2] hover:bg-[#004182] text-white text-xs font-bold inline-flex items-center gap-1.5">in Add to LinkedIn</a>
