@@ -22581,7 +22581,7 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       stage.innerHTML = '';
       const iframe = document.createElement('iframe');
       iframe.setAttribute('title', id + ' academy');
-      iframe.srcdoc = tpl.textContent;
+      iframe.srcdoc = tpl.textContent.replace(/<\\\/script>/gi, '<' + '/script>');
       stage.appendChild(iframe);
       updateActiveNav(id);
       window.scrollTo(0, 0);
