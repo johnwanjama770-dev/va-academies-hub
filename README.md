@@ -2,8 +2,8 @@
 
 **10 Free, Self-Paced Virtual Assistant Career Tracks · 80 Modules · 320 SOP Lessons · QR-Verified Certificates**
 
-- **Live Portal:** https://johnwanjama770-dev.github.io/va-academies-hub/
-- **Certificate Verification:** https://johnwanjama770-dev.github.io/va-academies-hub/verify.html
+- **Live Portal:** https://vaacademieshub.github.io/va-academies-hub/
+- **Certificate Verification:** https://vaacademieshub.github.io/va-academies-hub/verify.html
 - **Optional Tip Jar (Ko-fi):** https://ko-fi.com/buildopsacademy
 
 ## Included Career Tracks
