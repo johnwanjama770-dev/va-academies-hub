@@ -2673,7 +2673,15 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
-    return { ...structuredClone(DEFAULT_STATE), ...parsed };
+    const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+    if (merged.quizScores && typeof merged.quizScores === 'object') {
+      Object.keys(merged.quizScores).forEach(k => {
+        const qs = merged.quizScores[k];
+        if (!qs || !Array.isArray(qs.answers) || qs.answers.includes(-1)) delete merged.quizScores[k];
+      });
+    }
+    if (merged.finalExam && (!Array.isArray(merged.finalExam.answers) || merged.finalExam.answers.includes(-1))) merged.finalExam = null;
+    return merged;
   } catch (e) {
     return structuredClone(DEFAULT_STATE);
   }
@@ -3845,6 +3853,7 @@ function submitQuiz(quizId, stayInCourse = false) {
     answers.push(val);
     if (val === q.a) score++;
   });
+  if (answers.includes(-1)) { showToast('Please answer all ' + answers.length + ' questions before submitting.', 'error'); return; }
   const total = quiz.questions.length;
   const pct = Math.round((score / total) * 100);
   const passed = (score / total) >= PASS_THRESHOLD;
@@ -3871,6 +3880,7 @@ function submitFinalExam() {
     answers.push(val);
     if (val === q.a) score++;
   });
+  if (answers.includes(-1)) { showToast('Please answer all ' + answers.length + ' Final Exam questions before submitting.', 'error'); return; }
   const total = qs.length;
   const pct = Math.round((score / total) * 100);
   const passed = (score / total) >= PASS_THRESHOLD;
@@ -5618,7 +5628,16 @@ const DEFAULT_STATE = {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) } : structuredClone(DEFAULT_STATE);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const merged = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+    if (merged.quizScores && typeof merged.quizScores === 'object') {
+      Object.keys(merged.quizScores).forEach(k => {
+        const qs = merged.quizScores[k];
+        if (!qs || !Array.isArray(qs.answers) || qs.answers.includes(-1)) delete merged.quizScores[k];
+      });
+    }
+    if (merged.finalExam && (!Array.isArray(merged.finalExam.answers) || merged.finalExam.answers.includes(-1))) merged.finalExam = null;
+    return merged;
   } catch (e) { return structuredClone(DEFAULT_STATE); }
 }
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -6252,6 +6271,7 @@ function submitQuiz(qid, stayInCourse = false) {
     answers.push(v);
     if (v === q.a) score++;
   });
+  if (answers.includes(-1)) { showToast('Please answer all ' + answers.length + ' questions before submitting.', 'error'); return; }
   const total = qz.questions.length;
   const pct = Math.round((score / total) * 100);
   const passed = (score / total) >= PASS_THRESHOLD;
@@ -6277,6 +6297,7 @@ function submitFinalExam() {
     answers.push(v);
     if (v === q.a) score++;
   });
+  if (answers.includes(-1)) { showToast('Please answer all ' + answers.length + ' Final Exam questions before submitting.', 'error'); return; }
   const total = qs.length;
   const pct = Math.round((score / total) * 100);
   const passed = (score / total) >= PASS_THRESHOLD;
@@ -7744,6 +7765,10 @@ window.addEventListener('DOMContentLoaded', render);
           const val = checked ? Number(checked.value) : -1;
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
+        }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
         }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
@@ -9356,6 +9381,10 @@ window.addEventListener('DOMContentLoaded', render);
           const val = checked ? Number(checked.value) : -1;
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
+        }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
         }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
@@ -10970,6 +10999,10 @@ window.addEventListener('DOMContentLoaded', render);
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
         }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
+        }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
         const passed = pct >= 80;
@@ -12582,6 +12615,10 @@ window.addEventListener('DOMContentLoaded', render);
           const val = checked ? Number(checked.value) : -1;
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
+        }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
         }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
@@ -14200,6 +14237,10 @@ window.addEventListener('DOMContentLoaded', render);
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
         }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
+        }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
         const passed = pct >= 80;
@@ -15807,6 +15848,10 @@ window.addEventListener('DOMContentLoaded', render);
           const val = checked ? Number(checked.value) : -1;
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
+        }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
         }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
@@ -17431,6 +17476,10 @@ window.addEventListener('DOMContentLoaded', render);
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
         }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
+        }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
         const passed = pct >= 80;
@@ -19039,6 +19088,10 @@ window.addEventListener('DOMContentLoaded', render);
           const val = checked ? Number(checked.value) : -1;
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
+        }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
         }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
@@ -20649,6 +20702,10 @@ window.addEventListener('DOMContentLoaded', render);
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
         }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
+        }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
         const passed = pct >= 80;
@@ -22247,6 +22304,10 @@ Reply "stop" anytime to unsubscribe.</textarea>
           answers.push(val);
           if (val === mod.quiz[i].a) score++;
         }
+        if (answers.includes(-1)) {
+          showToast('Please answer all ' + mod.quiz.length + ' quiz questions before submitting.');
+          return;
+        }
         const total = mod.quiz.length;
         const pct = Math.round((score / total) * 100);
         const passed = pct >= 80;
@@ -22809,7 +22870,7 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       stage.innerHTML = '';
       const iframe = document.createElement('iframe');
       iframe.setAttribute('title', id + ' academy');
-      iframe.srcdoc = tpl.textContent.split('<' + '\/script>').join('<' + '/script>').split('<' + '\/SCRIPT>').join('<' + '/SCRIPT>');
+      iframe.srcdoc = tpl.textContent.replace(/<\\\/script>/gi, '<' + '/script>');
       stage.appendChild(iframe);
       updateActiveNav(id);
       window.scrollTo(0, 0);
