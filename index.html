@@ -433,6 +433,15 @@
         </div>
 
         <!-- Category Filters -->
+        <div class="max-w-2xl mx-auto mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <input id="hubSearchInput" type="search" oninput="filterTracksBySearch(this.value)"
+              placeholder="Search tracks or SOPs (e.g. HIPAA, Shopify, Zapier, lien waiver)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-900/90 border border-slate-700/90 text-sm text-white placeholder-slate-400 outline-none focus:border-amber-400 transition" />
+          </div>
+          <button type="button" onclick="openTrackQuiz()" class="px-4 py-2.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold whitespace-nowrap cursor-pointer transition">🧭 Find My Track</button>
+        </div>
         <div id="filterBar" class="flex flex-wrap items-center justify-center gap-2">
           <button type="button" data-filter="all" class="filter-pill active">All 12 Tracks</button>
 <button type="button" data-filter="ops" class="filter-pill">Operations & Admin (4)</button>
@@ -471,9 +480,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">RFIs</span><span class="skill-chip">Submittals</span><span class="skill-chip">ACORD 25</span><span class="skill-chip">G702/G703</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('construction')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-construction" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('construction')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('buildops', this)" title="Copy direct link #buildops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-construction" onclick="openTrack('construction')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="ops" class="track-card group" style="--card-accent:#10b981; --card-soft:rgba(16,185,129,0.14); --card-border:rgba(16,185,129,0.42); --stagger:1;">
@@ -502,9 +523,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Inbox Zero</span><span class="skill-chip">Calendars</span><span class="skill-chip">Travel</span><span class="skill-chip">SOPs</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('executive')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-executive" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('executive')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('execdesk', this)" title="Copy direct link #execdesk" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-executive" onclick="openTrack('executive')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="compliance" class="track-card group" style="--card-accent:#3b82f6; --card-soft:rgba(59,130,246,0.14); --card-border:rgba(59,130,246,0.42); --stagger:2;">
@@ -533,9 +566,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">MLS</span><span class="skill-chip">Escrow</span><span class="skill-chip">Disclosures</span><span class="skill-chip">TRID</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('realestate')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-realestate" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('realestate')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('realtyops', this)" title="Copy direct link #realtyops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-realestate" onclick="openTrack('realestate')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="compliance" class="track-card group" style="--card-accent:#14b8a6; --card-soft:rgba(20,184,166,0.14); --card-border:rgba(20,184,166,0.42); --stagger:3;">
@@ -564,9 +609,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">HIPAA</span><span class="skill-chip">EHR/EMR</span><span class="skill-chip">Prior Auth</span><span class="skill-chip">ICD-10</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('medical')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-medical" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('medical')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('meddesk', this)" title="Copy direct link #meddesk" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-medical" onclick="openTrack('medical')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="growth" class="track-card group" style="--card-accent:#ec4899; --card-soft:rgba(236,72,153,0.14); --card-border:rgba(236,72,153,0.42); --stagger:4;">
@@ -595,9 +652,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Shopify</span><span class="skill-chip">SEO</span><span class="skill-chip">Klaviyo</span><span class="skill-chip">CS Ops</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('ecommerce')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-ecommerce" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('ecommerce')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('shopops', this)" title="Copy direct link #shopops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-ecommerce" onclick="openTrack('ecommerce')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="ops" class="track-card group" style="--card-accent:#84cc16; --card-soft:rgba(132,204,22,0.14); --card-border:rgba(132,204,22,0.42); --stagger:5;">
@@ -626,9 +695,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">QuickBooks</span><span class="skill-chip">Xero</span><span class="skill-chip">AR/AP</span><span class="skill-chip">W-9/1099</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('bookkeeping')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-bookkeeping" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('bookkeeping')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('ledgerops', this)" title="Copy direct link #ledgerops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-bookkeeping" onclick="openTrack('bookkeeping')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="growth" class="track-card group" style="--card-accent:#f97316; --card-soft:rgba(249,115,22,0.14); --card-border:rgba(249,115,22,0.42); --stagger:6;">
@@ -657,9 +738,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Canva</span><span class="skill-chip">Calendars</span><span class="skill-chip">Analytics</span><span class="skill-chip">Meta</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('socialmedia')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-socialmedia" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('socialmedia')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('contentops', this)" title="Copy direct link #contentops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-socialmedia" onclick="openTrack('socialmedia')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="compliance" class="track-card group" style="--card-accent:#a78bfa; --card-soft:rgba(167,139,250,0.14); --card-border:rgba(167,139,250,0.42); --stagger:7;">
@@ -688,9 +781,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Intake</span><span class="skill-chip">Docketing</span><span class="skill-chip">IOLTA</span><span class="skill-chip">Privilege</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('legal')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-legal" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('legal')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('lexdesk', this)" title="Copy direct link #lexdesk" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-legal" onclick="openTrack('legal')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="ops" class="track-card group" style="--card-accent:#8b5cf6; --card-soft:rgba(139,92,246,0.14); --card-border:rgba(139,92,246,0.42); --stagger:8;">
@@ -719,9 +824,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Boolean</span><span class="skill-chip">ATS</span><span class="skill-chip">EEOC/FLSA</span><span class="skill-chip">Onboarding</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('hr')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-hr" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('hr')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('talentops', this)" title="Copy direct link #talentops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-hr" onclick="openTrack('hr')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="growth" class="track-card group" style="--card-accent:#06b6d4; --card-soft:rgba(6,182,212,0.14); --card-border:rgba(6,182,212,0.42); --stagger:9;">
@@ -750,9 +867,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">HubSpot</span><span class="skill-chip">GoHighLevel</span><span class="skill-chip">Funnels</span><span class="skill-chip">Webinars</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('marketing')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-marketing" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('marketing')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('growthops', this)" title="Copy direct link #growthops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-marketing" onclick="openTrack('marketing')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="ai_sales" class="track-card group" style="--card-accent:#22d3ee; --card-soft:rgba(34,211,238,0.14); --card-border:rgba(34,211,238,0.48); --stagger:10;">
@@ -781,9 +910,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Prompting</span><span class="skill-chip">Zapier</span><span class="skill-chip">Make</span><span class="skill-chip">Webhooks</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('ai_automation')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-ai_automation" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('ai_automation')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('autoai', this)" title="Copy direct link #autoai" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-ai_automation" onclick="openTrack('ai_automation')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
         <article data-cat="ai_sales" class="track-card group" style="--card-accent:#fb7185; --card-soft:rgba(251,113,133,0.14); --card-border:rgba(251,113,133,0.48); --stagger:11;">
@@ -812,9 +953,21 @@
 
           <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">ICP</span><span class="skill-chip">Cold Email</span><span class="skill-chip">LinkedIn</span><span class="skill-chip">CAN-SPAM</span></div>
 
-          <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('lead_gen')" class="launch-btn">Start Track →</button>
+          <div class="mt-auto space-y-2.5">
+            <div id="prog-lead_gen" class="hidden space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="prog-label text-slate-300"></span>
+                <span class="prog-pct text-emerald-400"></span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="prog-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div></div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openInterviewPrep('lead_gen')" title="Interview Prep & Mock Task" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">Prep</button>
+                <button type="button" onclick="copyTrackDeepLink('leadops', this)" title="Copy direct link #leadops" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">🔗</button>
+              </div>
+              <button type="button" id="cta-lead_gen" onclick="openTrack('lead_gen')" class="launch-btn">Start Track →</button>
+            </div>
           </div>
         </article>
       </section>
@@ -825,7 +978,10 @@
           <button type="button" onclick="openSidebar()" class="hover:text-white cursor-pointer">Browse All 12 Tracks</button>
           <button type="button" onclick="openPortfolioBuilder()" class="hover:text-indigo-300 cursor-pointer">Portfolio Builder</button>
           <button type="button" onclick="openMyCerts()" class="hover:text-emerald-300 cursor-pointer">My Certificates &amp; Retrieval</button>
+          <button type="button" onclick="openTrackQuiz()" class="hover:text-indigo-300 cursor-pointer">Find My Track</button>
+          <button type="button" onclick="openInterviewPrep('construction')" class="hover:text-amber-300 cursor-pointer">Interview Prep &amp; Mock Tasks</button>
           <a href="verify.html" class="hover:text-emerald-300">Public Certificate Verification</a>
+          <a href="https://github.com/vaacademieshub/va-academies-hub/issues/new" target="_blank" rel="noopener noreferrer" class="hover:text-rose-300">Report Broken Link / Feedback</a>
           <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Support on BuyMeSoda</a>
         </div>
         <p class="max-w-2xl mx-auto text-[11px] text-slate-500">
@@ -860,6 +1016,20 @@
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shrink-0 cursor-pointer transition">Retrieve</button>
         </form>
         <div id="retrieveCertResult" class="mt-3"></div>
+      </div>
+
+      <!-- Backup & Restore Mid-Course Progress (.json) -->
+      <div class="mt-6 pt-5 border-t border-slate-800">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Backup / Restore Progress (.json)</div>
+        <p class="text-[11px] text-slate-400 mb-3">Moving from phone to laptop or clearing cookies? Export all lessons, quiz scores, notes, and certificates as a single backup file.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportProgressBackup()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold cursor-pointer transition">⬇ Export Backup (.json)</button>
+          <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold cursor-pointer transition">
+            ⬆ Restore Backup (.json)
+            <input type="file" accept="application/json,.json" onchange="importProgressBackup(event)" class="hidden" />
+          </label>
+        </div>
+        <div id="backupStatusMsg" class="mt-2 text-[11px] text-emerald-300"></div>
       </div>
 
       <!-- Saved on This Device -->
@@ -3153,7 +3323,444 @@ function downloadCertAsPdf() {
       body { margin: 0; padding: 24px; background: #ffffff; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: Georgia, serif; }
       .cert-frame { max-width: 820px; width: 100%; background: #fffdf9; border: 6px double #b45309; padding: 40px; }
       @media print { body { padding: 0; } @page { size: landscape; margin: 10mm; } }
-    </style></head><body>${area.outerHTML}<script>setTimeout(()=>{window.print();},600);<\/script></body></html>`);
+    </style></head><body>${area.outerHTML}<script>setTimeout(()=>{window.print();},600);<\/script>
+  <!-- 3-Question Find My Track Matcher Modal -->
+  <div id="trackQuizModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="trackQuizTitle">
+    <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-6 text-slate-100">
+      <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-800">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-indigo-400">3-Question Matcher</div>
+          <h2 id="trackQuizTitle" class="text-xl font-extrabold text-white mt-0.5">Find Your Best VA Track</h2>
+        </div>
+        <button type="button" onclick="closeTrackQuiz()" aria-label="Close Track Quiz" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold shrink-0 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="runTrackQuiz(event)" class="mt-4 space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-200 mb-1.5">1. What kind of work feels most natural?</label>
+          <select id="qzStyle" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:border-indigo-400">
+            <option value="ops">Organizing schedules, docs, spreadsheets, and admin details</option>
+            <option value="compliance">Structured checklists, rules, accuracy, and compliance</option>
+            <option value="growth">Creative content, stores, CRM funnels, and revenue</option>
+            <option value="tech">Automations, AI workflows, prospecting, and outreach</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-200 mb-1.5">2. How comfortable are you with new software tools?</label>
+          <select id="qzTech" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:border-indigo-400">
+            <option value="low">Beginner — email, docs, and simple forms</option>
+            <option value="mid">Intermediate — CRMs, dashboards, Canva, or Shopify</option>
+            <option value="high">Builder — workflows, webhooks, AI prompts, and automation</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-200 mb-1.5">3. Which industry excites you most?</label>
+          <select id="qzIndustry" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:border-indigo-400">
+            <option value="exec">Executive leadership, operations, or construction</option>
+            <option value="re_med_leg">Real estate, healthcare, or legal services</option>
+            <option value="ecom_fin">E-commerce, bookkeeping, or HR/recruiting</option>
+            <option value="mkt_ai_sales">Marketing, social media, AI automation, or outbound sales</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-extrabold cursor-pointer transition">Show My Top 2 Tracks →</button>
+      </form>
+      <div id="trackQuizResults" class="mt-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Job-Ready Interview Prep & Mock Client Test Tasks Modal -->
+  <div id="interviewPrepModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="interviewPrepTitle">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-6 text-slate-100">
+      <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-800">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-400">Job-Ready Proof · Drop Into Portfolio</div>
+          <h2 id="interviewPrepTitle" class="text-xl font-extrabold text-white mt-0.5">Interview Prep &amp; Mock Test Task</h2>
+        </div>
+        <button type="button" onclick="closeInterviewPrep()" aria-label="Close Interview Prep" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold shrink-0 cursor-pointer">✕</button>
+      </div>
+      <div class="mt-3">
+        <select id="prepTrackSelect" onchange="renderInterviewPrep(this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold outline-none focus:border-amber-400"></select>
+      </div>
+      <div id="interviewPrepBody" class="mt-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SLUG_TO_ID = {
+        buildops: 'construction', construction: 'construction',
+        execdesk: 'executive',    executive: 'executive',
+        realtyops: 'realestate',  realestate: 'realestate',
+        meddesk: 'medical',       medical: 'medical',
+        shopops: 'ecommerce',     ecommerce: 'ecommerce',
+        ledgerops: 'bookkeeping', bookkeeping: 'bookkeeping',
+        contentops: 'socialmedia', socialmedia: 'socialmedia',
+        lexdesk: 'legal',         legal: 'legal',
+        talentops: 'hr',          hr: 'hr',
+        growthops: 'marketing',   marketing: 'marketing',
+        autoai: 'ai_automation',  ai_automation: 'ai_automation',
+        leadops: 'lead_gen',      lead_gen: 'lead_gen'
+      };
+      const ID_TO_SLUG = {
+        construction: 'buildops', executive: 'execdesk', realestate: 'realtyops',
+        medical: 'meddesk', ecommerce: 'shopops', bookkeeping: 'ledgerops',
+        socialmedia: 'contentops', legal: 'lexdesk', hr: 'talentops',
+        marketing: 'growthops', ai_automation: 'autoai', lead_gen: 'leadops'
+      };
+      const STORAGE_KEYS = {
+        construction: 'buildops_academy_v1',
+        executive: 'execdesk_academy_v1',
+        realestate: 'realtyops_academy_v1',
+        medical: 'meddesk_academy_v1',
+        ecommerce: 'shopops_academy_v1',
+        bookkeeping: 'ledgerops_academy_v1',
+        socialmedia: 'contentops_academy_v1',
+        legal: 'lexdesk_academy_v1',
+        hr: 'talentops_academy_v1',
+        marketing: 'growthops_academy_v1',
+        ai_automation: 'va_hub_autoai_v1',
+        lead_gen: 'va_hub_leadops_v1'
+      };
+      const ALLOWED_BACKUP_KEYS = new Set(Object.values(STORAGE_KEYS).concat(['va_hub_theme', 'va_hub_portfolio_v1']));
+      // Optional: paste your free Google Form URL here later to replace GitHub Issues
+      const FEEDBACK_FORM_URL = '';
+
+      const INTERVIEW_PREP = {
+        construction: {
+          name: 'BuildOps Academy — Construction Admin',
+          questions: [
+            'How do you track RFI turnaround times so critical-path work does not stall?',
+            'What must you verify on an ACORD 25 Certificate of Insurance before letting a sub mobilize?',
+            'Explain the difference between a conditional and unconditional lien waiver.',
+            'How do you handle a submittal returned "Revise and Resubmit" by the architect?',
+            'What documents must be collected before issuing a final progress payment?'
+          ],
+          task: 'Build a 1-page Subcontractor Compliance Tracker (Sheet) with 5 mock subs showing W-9 status, COI expiration alert, Additional Insured check, and Conditional/Unconditional waiver columns—then drop the link into your 💼 Portfolio.'
+        },
+        executive: {
+          name: 'ExecDesk Academy — Executive VA',
+          questions: [
+            'Walk me through how you get an executive inbox from 200 unread messages to Inbox Zero.',
+            'How do you avoid time-zone mistakes when booking across US, UK, and East Africa?',
+            'What does a crisp BLUF (Bottom Line Up Front) email look like?',
+            'How do you protect an executive’s deep-work blocks while handling urgent requests?',
+            'How do you build a single-page travel dossier for an international trip?'
+          ],
+          task: 'Triage 10 sample executive emails into 4 buckets (Reply Now, Delegate, Schedule, Archive), draft 2 BLUF replies, and format a 1-day cross-time-zone meeting agenda.'
+        },
+        realestate: {
+          name: 'RealtyOps Academy — Real Estate / TC',
+          questions: [
+            'Which deadlines do you calendar first when a purchase contract is executed?',
+            'What is the 3-day Closing Disclosure rule under TRID?',
+            'When is the EPA Lead-Based Paint disclosure mandatory?',
+            'How do you follow up on missing buyer/seller disclosures without damaging rapport?',
+            'How do you keep agents, lenders, and title officers aligned weekly?'
+          ],
+          task: 'Create a 30-day contract-to-close timeline checklist with sample dates for Earnest Money, Inspection, Appraisal, Financing Contingency, Final Walkthrough, and Closing.'
+        },
+        medical: {
+          name: 'MedDesk Academy — Medical / HIPAA VA',
+          questions: [
+            'What is the Minimum Necessary Rule under HIPAA?',
+            'How do you verify a patient’s insurance eligibility before their appointment?',
+            'What details are required when submitting a prior authorization request?',
+            'How do you handle an unverified caller asking about a patient’s test results?',
+            'What makes an intake form complete and ready for the provider?'
+          ],
+          task: 'Write a clean mock patient scheduling & eligibility checklist (with zero real PHI) covering copay check, deductible status, referral confirmation, and HIPAA identity verification script.'
+        },
+        ecommerce: {
+          name: 'ShopOps Academy — Shopify & E-Com',
+          questions: [
+            'What makes a Shopify product page SEO-ready and high-converting?',
+            'How do you de-escalate an angry customer whose order is delayed in transit?',
+            'What evidence do you compile to contest a "product not received" chargeback?',
+            'Which 3 automated Klaviyo flows should every store run first?',
+            'How do you handle partial refunds vs. store credit exchanges?'
+          ],
+          task: 'Optimize 1 sample product listing (SEO title, 155-char meta description, 5 benefit bullets, alt text) and write 2 customer support macro replies (damaged item + late shipment).'
+        },
+        bookkeeping: {
+          name: 'LedgerOps Academy — Bookkeeping',
+          questions: [
+            'Walk through your monthly bank reconciliation process step by step.',
+            'What is the difference between Accounts Payable and Accounts Receivable?',
+            'When should you collect a W-9 vs. a W-8BEN from a contractor?',
+            'How do you handle an uncategorized expense from 3 weeks ago?',
+            'Which 3 financial reports do small business owners need most each month?'
+          ],
+          task: 'Reconcile a 10-line mock bank statement against a sample ledger, flag 2 duplicate/missing entries, and draft a concise client email requesting receipts.'
+        },
+        socialmedia: {
+          name: 'ContentOps Academy — Social Media',
+          questions: [
+            'How do you plan a balanced 30-day content calendar around 3–4 content pillars?',
+            'Which engagement metrics matter more than follower count?',
+            'How do you repurpose one long-form video or blog into 5 micro-posts?',
+            'How do you handle negative comments or trolls professionally?',
+            'How do you structure a crisp monthly social analytics summary?'
+          ],
+          task: 'Draft a 7-day sample content calendar (hook, format, caption CTA, visual idea) for a fictional brand and attach 2 Canva sample graphics to your 💼 Portfolio.'
+        },
+        legal: {
+          name: 'LexDesk Academy — Legal VA',
+          questions: [
+            'What is a conflict check and why must it happen before intake proceeds?',
+            'How do you calculate and double-check court filing deadlines on a docket?',
+            'Explain why client funds cannot be mixed with a firm’s operating account (IOLTA).',
+            'How do you protect attorney-client privilege when sharing documents externally?',
+            'What information belongs in an initial prospective client intake summary?'
+          ],
+          task: 'Build a mock 5-row Legal Matter Docket & Deadline Tracker (Case ID, Jurisdiction, Filing, Trigger Date, Calculated Deadline, Status) using anonymized fictional names.'
+        },
+        hr: {
+          name: 'TalentOps Academy — HR & Recruiting',
+          questions: [
+            'Write a quick Boolean search string to source remote Executive Assistants.',
+            'What interview questions are prohibited under EEOC guidelines?',
+            'How do you structure an objective candidate scorecard to reduce bias?',
+            'What should be completed before a new hire’s Day 1?',
+            'How do you keep rejected candidates warm for future openings?'
+          ],
+          task: 'Create a 1-page hiring kit for 1 sample role: Boolean string, 5 structured interview questions with scoring rubric, and a 10-item Day-1 onboarding checklist.'
+        },
+        marketing: {
+          name: 'GrowthOps Academy — CRM & Growth',
+          questions: [
+            'Walk through your QA checklist before launching a new landing page or funnel.',
+            'How do you prevent duplicate contacts and messy tags inside HubSpot or GoHighLevel?',
+            'What makes an email nurture sequence convert cold leads into booked calls?',
+            'How do you test UTM tracking links before running a paid campaign?',
+            'Which funnel drop-off point do you diagnose first when bookings dip?'
+          ],
+          task: 'Map a 4-step Lead-to-Booked-Call funnel (Opt-in → Tag → 3-Email Nurture → Calendar Booking) and include a 10-point launch QA checklist.'
+        },
+        ai_automation: {
+          name: 'AutoAI Academy — AI & Automation',
+          questions: [
+            'What makes a reusable AI prompt reliable inside a business SOP?',
+            'How do you troubleshoot a Zapier or Make scenario that fails on a webhook step?',
+            'Where should you keep a human-in-the-loop review before automating outputs?',
+            'How do you document an automation so another teammate can maintain it?',
+            'How do you prevent private client data from leaking into public AI tools?'
+          ],
+          task: 'Design a 5-step Zapier/Make workflow diagram (e.g., Form Submission → AI Summary → Slack Alert → CRM Record → Error Fallback) with field mappings and 1 QA test case.'
+        },
+        lead_gen: {
+          name: 'LeadOps Academy — Lead Gen & Outbound',
+          questions: [
+            'How do you verify an email list to keep bounce rates under 2%?',
+            'What are the core CAN-SPAM requirements for every cold email campaign?',
+            'How do you personalize a 3-sentence cold email without sounding scripted?',
+            'How do you turn a polite "not right now" LinkedIn reply into a future touchpoint?',
+            'Which metrics matter most in Week 1 of an outbound sequence?'
+          ],
+          task: 'Write a 3-email cold outbound sequence (Initial + Bump + Breakup) for 1 specific ICP, including subject lines, personalization tokens, and a compliant opt-out footer.'
+        }
+      };
+
+      const origOpenTrack = window.openTrack;
+      if (typeof origOpenTrack === 'function') {
+        window.openTrack = function (id) {
+          origOpenTrack(id);
+          const slug = ID_TO_SLUG[id] || id;
+          if (window.location.hash !== '#' + slug) {
+            try { history.replaceState(null, '', '#' + slug); } catch (e) { window.location.hash = slug; }
+          }
+        };
+      }
+      const origShowHome = window.showHome;
+      if (typeof origShowHome === 'function') {
+        window.showHome = function () {
+          origShowHome();
+          if (window.location.hash) {
+            try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+          }
+          refreshCardProgress();
+        };
+      }
+      window.addEventListener('hashchange', function () {
+        const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        if (!raw) { if (typeof origShowHome === 'function') origShowHome(); refreshCardProgress(); return; }
+        const tid = SLUG_TO_ID[raw];
+        if (tid && typeof origOpenTrack === 'function') origOpenTrack(tid);
+      });
+      window.copyTrackDeepLink = function (slug, btn) {
+        const url = window.location.origin + window.location.pathname + '#' + slug;
+        navigator.clipboard.writeText(url).then(() => {
+          if (btn) { const old = btn.textContent; btn.textContent = '✓'; setTimeout(() => btn.textContent = old, 1400); }
+        }).catch(() => prompt('Copy direct track link:', url));
+      };
+
+      window.refreshCardProgress = function () {
+        Object.keys(STORAGE_KEYS).forEach(tid => {
+          const box = document.getElementById('prog-' + tid);
+          const cta = document.getElementById('cta-' + tid);
+          if (!box || !cta) return;
+          try {
+            const raw = localStorage.getItem(STORAGE_KEYS[tid]);
+            if (!raw) { box.classList.add('hidden'); cta.textContent = 'Start Track →'; return; }
+            const s = JSON.parse(raw);
+            const doneCount = s && s.completedLessons ? Object.keys(s.completedLessons).filter(k => s.completedLessons[k]).length : 0;
+            const passed = !!(s && s.finalExam && s.finalExam.passed && s.certId);
+            if (!doneCount && !passed) { box.classList.add('hidden'); cta.textContent = 'Start Track →'; return; }
+            const pct = passed ? 100 : Math.min(99, Math.round((doneCount / 32) * 100));
+            box.classList.remove('hidden');
+            box.querySelector('.prog-label').textContent = passed ? '✓ Certified' : (doneCount + '/32 lessons');
+            box.querySelector('.prog-pct').textContent = pct + '%';
+            box.querySelector('.prog-fill').style.width = pct + '%';
+            cta.textContent = passed ? 'View Cert →' : 'Continue →';
+          } catch (e) { box.classList.add('hidden'); }
+        });
+      };
+
+      window.exportProgressBackup = function () {
+        const data = { app: 'VA Academies Hub', exportedAt: new Date().toISOString(), keys: {} };
+        let count = 0;
+        ALLOWED_BACKUP_KEYS.forEach(k => {
+          const v = localStorage.getItem(k);
+          if (v !== null) { data.keys[k] = v; count++; }
+        });
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'va_academies_hub_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        const st = document.getElementById('backupStatusMsg');
+        if (st) st.textContent = '✓ Exported ' + count + ' saved record(s) to JSON.';
+      };
+      window.importProgressBackup = function (ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const src = parsed.keys || parsed;
+            let restored = 0;
+            Object.keys(src).forEach(k => {
+              if (ALLOWED_BACKUP_KEYS.has(k) && typeof src[k] === 'string') {
+                localStorage.setItem(k, src[k]);
+                restored++;
+              }
+            });
+            refreshCardProgress();
+            if (typeof window.renderLocalCerts === 'function') window.renderLocalCerts();
+            const st = document.getElementById('backupStatusMsg');
+            if (st) st.textContent = '✓ Restored ' + restored + ' saved record(s). Refresh any open track to see updates.';
+          } catch (e) {
+            const st = document.getElementById('backupStatusMsg');
+            if (st) st.textContent = 'Could not read that backup file. Choose a valid VA Academies Hub .json export.';
+          }
+          ev.target.value = '';
+        };
+        reader.readAsText(file);
+      };
+
+      window.filterTracksBySearch = function (query) {
+        const q = String(query || '').trim().toLowerCase();
+        document.querySelectorAll('.track-card').forEach(card => {
+          const text = (card.textContent || '').toLowerCase();
+          card.style.display = (!q || text.includes(q)) ? 'flex' : 'none';
+        });
+      };
+
+      window.openTrackQuiz = function () {
+        document.getElementById('trackQuizModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      };
+      window.closeTrackQuiz = function () {
+        document.getElementById('trackQuizModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+      window.runTrackQuiz = function (e) {
+        e.preventDefault();
+        const style = document.getElementById('qzStyle').value;
+        const tech = document.getElementById('qzTech').value;
+        const ind = document.getElementById('qzIndustry').value;
+        const scores = {};
+        Object.keys(STORAGE_KEYS).forEach(id => scores[id] = 0);
+        const add = (ids, pts) => ids.forEach(id => scores[id] = (scores[id] || 0) + pts);
+
+        if (style === 'ops') add(['executive', 'construction', 'bookkeeping', 'hr'], 3);
+        if (style === 'compliance') add(['medical', 'realestate', 'legal'], 3);
+        if (style === 'growth') add(['ecommerce', 'socialmedia', 'marketing'], 3);
+        if (style === 'tech') add(['ai_automation', 'lead_gen', 'marketing'], 3);
+
+        if (tech === 'low') add(['executive', 'realestate', 'socialmedia', 'hr'], 2);
+        if (tech === 'mid') add(['ecommerce', 'bookkeeping', 'marketing', 'lead_gen', 'medical', 'legal', 'construction'], 2);
+        if (tech === 'high') add(['ai_automation', 'marketing', 'ecommerce'], 3);
+
+        if (ind === 'exec') add(['executive', 'construction'], 4);
+        if (ind === 're_med_leg') add(['realestate', 'medical', 'legal'], 4);
+        if (ind === 'ecom_fin') add(['ecommerce', 'bookkeeping', 'hr'], 4);
+        if (ind === 'mkt_ai_sales') add(['marketing', 'socialmedia', 'ai_automation', 'lead_gen'], 4);
+
+        const top = Object.entries(scores).sort((a, b) => b[1] - a[1]).slice(0, 2);
+        const out = document.getElementById('trackQuizResults');
+        out.innerHTML = top.map(([tid], idx) => {
+          const meta = (typeof TRACK_META !== 'undefined' ? TRACK_META.find(x => x.id === tid) : null) || { name: tid, short: '' };
+          return '<div class="p-3.5 rounded-xl bg-slate-900 border border-indigo-400/40 flex flex-wrap items-center justify-between gap-2">'
+            + '<div><div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-300">Match #' + (idx + 1) + '</div>'
+            + '<div class="text-sm font-extrabold text-white">' + (meta.icon || '🎓') + ' ' + meta.name + '</div>'
+            + '<div class="text-xs text-slate-400">' + meta.short + '</div></div>'
+            + '<button type="button" onclick="closeTrackQuiz(); openTrack(\'' + tid + '\');" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold cursor-pointer">Start Track →</button>'
+            + '</div>';
+        }).join('');
+      };
+
+      window.openInterviewPrep = function (tid) {
+        const sel = document.getElementById('prepTrackSelect');
+        if (!sel.options.length) {
+          sel.innerHTML = Object.keys(INTERVIEW_PREP).map(k => '<option value="' + k + '">' + INTERVIEW_PREP[k].name + '</option>').join('');
+        }
+        sel.value = INTERVIEW_PREP[tid] ? tid : 'construction';
+        renderInterviewPrep(sel.value);
+        document.getElementById('interviewPrepModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      };
+      window.closeInterviewPrep = function () {
+        document.getElementById('interviewPrepModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+      window.renderInterviewPrep = function (tid) {
+        const d = INTERVIEW_PREP[tid] || INTERVIEW_PREP.construction;
+        const body = document.getElementById('interviewPrepBody');
+        body.innerHTML = '<div class="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80">'
+          + '<h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">5 Common Client Interview Questions</h3>'
+          + '<ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-200 leading-relaxed">'
+          + d.questions.map(q => '<li>' + q + '</li>').join('')
+          + '</ol></div>'
+          + '<div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/40">'
+          + '<h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1.5">Hands-On Mock Assignment (Portfolio Proof)</h3>'
+          + '<p class="text-xs text-slate-200 leading-relaxed">' + d.task + '</p>'
+          + '<div class="mt-3 flex flex-wrap gap-2">'
+          + '<button type="button" onclick="closeInterviewPrep(); openTrack(\'' + tid + '\');" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">Open Track →</button>'
+          + (typeof window.openPortfolioBuilder === 'function' ? '<button type="button" onclick="closeInterviewPrep(); openPortfolioBuilder();" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">💼 Open Portfolio Builder</button>' : '')
+          + '</div></div>';
+      };
+
+      document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeTrackQuiz(); closeInterviewPrep(); } });
+      ['trackQuizModal', 'interviewPrepModal'].forEach(mid => {
+        const el = document.getElementById(mid);
+        if (el) el.addEventListener('click', ev => { if (ev.target === el) { closeTrackQuiz(); closeInterviewPrep(); } });
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        refreshCardProgress();
+        const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        if (raw && SLUG_TO_ID[raw] && typeof origOpenTrack === 'function') {
+          origOpenTrack(SLUG_TO_ID[raw]);
+        }
+      });
+      refreshCardProgress();
+    })();
+  </script>
+
+</body></html>`);
   w.document.close();
 }
 function getVerificationUrl() {
