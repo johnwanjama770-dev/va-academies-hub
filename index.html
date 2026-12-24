@@ -266,6 +266,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
+      <button id="portfolioBtn" type="button" onclick="openPortfolioBuilder()" class="px-3 py-1.5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold transition cursor-pointer">💼 Portfolio</button>
       <button id="myCertsBtn" type="button" onclick="openMyCerts()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold transition cursor-pointer">🎓 My Certs</button>
       <a href="verify.html" class="hidden lg:inline-flex px-3 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">Verify Cert</a>
       <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-sm">🥤 Buy Me a Soda</a>
@@ -822,6 +823,7 @@
       <footer class="mt-14 pt-6 border-t border-slate-800/90 text-center text-xs text-slate-400 space-y-2">
         <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
           <button type="button" onclick="openSidebar()" class="hover:text-white cursor-pointer">Browse All 12 Tracks</button>
+          <button type="button" onclick="openPortfolioBuilder()" class="hover:text-indigo-300 cursor-pointer">Portfolio Builder</button>
           <button type="button" onclick="openMyCerts()" class="hover:text-emerald-300 cursor-pointer">My Certificates &amp; Retrieval</button>
           <a href="verify.html" class="hover:text-emerald-300">Public Certificate Verification</a>
           <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Support on BuyMeSoda</a>
@@ -867,6 +869,105 @@
           <span id="localCertCount" class="text-[11px] font-bold text-slate-400"></span>
         </div>
         <div id="localCertList" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Effortless Industry Portfolio Builder Modal (All 12 Tracks) -->
+  <div id="portfolioModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="portfolioTitle">
+    <div class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-5 sm:p-6 text-slate-100">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-indigo-400">VA Academies Hub · Career Toolkit</div>
+          <h2 id="portfolioTitle" class="text-xl font-extrabold text-white mt-0.5">Industry Portfolio Builder</h2>
+          <p class="text-xs text-slate-400 mt-1">Build a clean, employer-ready portfolio tailored to your VA niche. Your verified certificates from this device attach automatically—saved privately in your browser.</p>
+        </div>
+        <button type="button" onclick="closePortfolioBuilder()" aria-label="Close Portfolio Builder" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold shrink-0 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Profile Details -->
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Full Name</label>
+          <input id="pfName" type="text" oninput="savePfProfile()" placeholder="e.g. Jane Doe"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Target Role / Headline</label>
+          <input id="pfRole" type="text" oninput="savePfProfile()" placeholder="e.g. Certified Construction Admin VA"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Contact Email or LinkedIn URL</label>
+          <input id="pfContact" type="text" oninput="savePfProfile()" placeholder="e.g. linkedin.com/in/yourname or email"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Primary Industry Track</label>
+          <select id="pfTrackSelect" onchange="onPfTrackChange()"
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400"></select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Short Executive Bio (2–3 sentences)</label>
+          <textarea id="pfBio" rows="2" oninput="savePfProfile()" placeholder="Summarize the workflows you handle, tools you use, and the value you bring to clients or teams..."
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400"></textarea>
+        </div>
+      </div>
+
+      <!-- 1-Click Industry Starter Templates -->
+      <div class="mt-5 p-4 rounded-xl bg-indigo-500/10 border border-indigo-400/30 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-indigo-200">Make it effortless: Start with industry templates</div>
+          <div id="pfTemplateHint" class="text-[11px] text-slate-300 mt-0.5">Load 3 proven project blueprints for your selected track, then customize the summary or add your Google Drive / Notion / Loom / GitHub links.</div>
+        </div>
+        <button type="button" onclick="loadIndustryTemplates()" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold shrink-0 cursor-pointer transition">+ Load 3 Starter Projects</button>
+      </div>
+
+      <!-- Quick Add Project Form -->
+      <div class="mt-5 pt-4 border-t border-slate-800">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">Add a Portfolio Sample / Case Study</h3>
+        <form onsubmit="addPfProject(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="pfProjTitle" type="text" required placeholder="Project title (e.g. Monthly RFI &amp; Submittal Tracker)"
+            class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
+          <input id="pfProjTools" type="text" placeholder="Tools used (e.g. Procore, Google Sheets, Slack)"
+            class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
+          <input id="pfProjUrl" type="url" placeholder="Optional live/sample link (https://drive.google.com/... or Notion/Loom)"
+            class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
+          <textarea id="pfProjDesc" rows="2" required placeholder="What problem did you solve? What deliverable did you build? Include measurable impact if available."
+            class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400"></textarea>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition">+ Add Project to Portfolio</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Current Projects List -->
+      <div class="mt-5 pt-4 border-t border-slate-800">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Your Portfolio Projects</h3>
+          <span id="pfProjCount" class="text-[11px] font-bold text-slate-400">0 projects</span>
+        </div>
+        <div id="pfProjList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Auto-Attached Verified Certificates -->
+      <div class="mt-5 pt-4 border-t border-slate-800">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Auto-Attached Verified Certificates</h3>
+          <span id="pfCertCount" class="text-[11px] font-bold text-emerald-400">0 verified</span>
+        </div>
+        <div id="pfCertList" class="text-xs text-slate-400"></div>
+      </div>
+
+      <!-- Export Bar -->
+      <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+        <button type="button" onclick="clearPortfolio()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-slate-300 hover:text-rose-200 text-xs font-bold cursor-pointer">Reset Draft</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyPortfolioSummary(this)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 text-xs font-extrabold cursor-pointer transition">📋 Copy Summary for CV/Upwork</button>
+          <button type="button" onclick="previewPrintPortfolio()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold cursor-pointer transition">🖨 Preview / Save PDF</button>
+          <button type="button" onclick="downloadPortfolioHtml()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-500 hover:opacity-95 text-white text-xs font-extrabold cursor-pointer transition shadow">⬇ Download Shareable HTML</button>
+        </div>
       </div>
     </div>
   </div>
@@ -26252,6 +26353,313 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
     }
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMyCerts(); });
     document.addEventListener('click', ev => { const m = document.getElementById('myCertsModal'); if (m && ev.target === m) closeMyCerts(); });
+
+
+    const PF_STORAGE_KEY = 'va_hub_portfolio_v1';
+    const PF_TEMPLATES = {
+      buildops: [
+        { title: 'RFI & Submittal Tracking Log', tools: 'Procore, Google Sheets, PDF Markup', desc: 'Built a centralized RFI and submittal register tracking ball-in-court owner, due dates, revision status, and overdue alerts to prevent field schedule delays.' },
+        { title: 'Subcontractor COI & W-9 Compliance Matrix', tools: 'ACORD 25, Google Drive, Excel', desc: 'Organized subcontractor certificates of insurance, policy expiration dates, endorsements, and W-9 forms into a color-coded compliance tracker for payment clearance.' },
+        { title: 'Monthly Pay App & Lien Waiver Closeout Checklist', tools: 'AIA G702/G703, Google Sheets, DocuSign', desc: 'Standardized monthly billing verification ensuring conditional/unconditional lien waivers match draw amounts prior to release.' }
+      ],
+      execdesk: [
+        { title: 'Inbox Zero Triage & BLUF Drafting SOP', tools: 'Gmail/Outlook, Filters, Templates', desc: 'Designed a priority labeling framework and executive response templates to cut inbox clutter and surface urgent decisions in under 15 minutes daily.' },
+        { title: 'Multi-Time-Zone Calendar & Travel Dossier', tools: 'Google Calendar, World Time Buddy, Notion', desc: 'Created a conflict-free executive scheduling protocol and one-page travel itinerary template covering flights, buffers, transfers, and offline confirmations.' },
+        { title: 'Board Meeting Prep Pack & Action Tracker', tools: 'Google Docs, Slides, Asana', desc: 'Compiled pre-read agendas, KPI snapshots, and post-meeting owner/deadline trackers with automated 48-hour follow-up reminders.' }
+      ],
+      realtyops: [
+        { title: 'Contract-to-Close Transaction Timeline', tools: 'Google Sheets, Dotloop, SkySlope', desc: 'Mapped every contingency, inspection, appraisal, loan commitment, and closing milestone from executed contract to key handoff with automated reminders.' },
+        { title: 'MLS Listing Launch & Disclosure Checklist', tools: 'MLS, Canva, CFPB/EPA Forms', desc: 'Built a standardized listing intake packet verifying required disclosures (including Lead-Based Paint where applicable), photography, and remark accuracy.' },
+        { title: 'Escrow & Stakeholder Communication Sequence', tools: 'Follow Up Boss, Gmail Templates', desc: 'Drafted weekly status update emails keeping buyers, sellers, agents, lenders, and title officers aligned without chasing updates.' }
+      ],
+      meddesk: [
+        { title: 'HIPAA-Compliant Patient Intake SOP', tools: 'EHR/EMR, Secure Forms, Phone Scripts', desc: 'Structured a zero-PHI-leak intake checklist verifying demographics, consent forms, privacy notices, and accurate appointment routing.' },
+        { title: 'Insurance Eligibility & Copay Verification Log', tools: 'Payer Portals, Google Sheets', desc: 'Built a pre-visit verification tracker recording active coverage, copays, deductibles, and coinsurance balances 48 hours ahead of appointments.' },
+        { title: 'Prior Authorization Tracking & Escalation Matrix', tools: 'EHR, Payer Portals, Excel', desc: 'Tracked pending auth requests, reference numbers, renewal dates, and follow-up cadences to reduce claim denials and scheduling gaps.' }
+      ],
+      shopops: [
+        { title: 'Shopify Product Listing & SEO Audit Pack', tools: 'Shopify, Google Search Console, Canva', desc: 'Audited product titles, meta descriptions, image alt text, variants, and collection tags to improve organic discoverability and conversion clarity.' },
+        { title: 'Customer Support Macro & Return/Refund SOP', tools: 'Gorgias/Zendesk, Shopify Admin', desc: 'Authored fast, empathetic response macros covering WISMO, damaged items, exchanges, and refund rules aligned with store policy.' },
+        { title: 'Inventory Reorder & Klaviyo Retention Flow Map', tools: 'Shopify, Klaviyo, Google Sheets', desc: 'Created low-stock alert thresholds and mapped abandoned cart, welcome, and post-purchase review email flows.' }
+      ],
+      ledgerops: [
+        { title: 'Monthly Bank & Credit Card Reconciliation SOP', tools: 'QuickBooks Online, Xero, Excel', desc: 'Documented a repeatable close workflow categorizing transactions, matching receipts, clearing undeposited funds, and flagging variances.' },
+        { title: 'AP/AR Vendor Register & W-9/1099-NEC Tracker', tools: 'QBO, Bill.com, Google Sheets', desc: 'Tracked vendor invoices, due dates, aging balances, and W-9/W-8BEN documentation ahead of year-end 1099-NEC compliance.' },
+        { title: 'Month-End Close Checklist & P&L Variance Summary', tools: 'QuickBooks, Google Docs', desc: 'Built an executive-ready monthly financial summary highlighting top revenue drivers, expense spikes, and cash-flow notes.' }
+      ],
+      contentops: [
+        { title: '30-Day Multi-Platform Content Calendar', tools: 'Notion, Airtable, Canva', desc: 'Planned hooks, formats, captions, CTAs, asset links, and publishing dates aligned to weekly content pillars and audience goals.' },
+        { title: 'Short-Form Video & Blog Repurposing Pipeline', tools: 'CapCut, Descript, Google Drive', desc: 'Turned one long-form pillar asset into 5+ social posts, carousels, and newsletter snippets with consistent brand voice.' },
+        { title: 'Monthly Analytics & Engagement Summary Report', tools: 'Meta Business Suite, GA4, Sheets', desc: 'Tracked reach, saves, CTR, and top-performing topics with concrete recommendations for next month\'s content mix.' }
+      ],
+      lexdesk: [
+        { title: 'Client Intake & Conflict-Check Workflow', tools: 'Clio, Google Forms, Gmail', desc: 'Standardized new-matter intake gathering party names, matter summaries, and retainer status before triggering conflict checks.' },
+        { title: 'Court Filing & Statutory Deadline Calendar', tools: 'Clio, Google Calendar, Sheets', desc: 'Built a dual-checked deadline docketing template tracking filing dates, reminders, and responsible attorneys.' },
+        { title: 'Matter File Naming & Time/Trust Billing Log', tools: 'Dropbox/Drive, Clio Accounting', desc: 'Enforced uniform legal document naming conventions and clean separation of operating vs. IOLTA/trust accounting entries.' }
+      ],
+      talentops: [
+        { title: 'Role Scorecard & Candidate Screening Tracker', tools: 'ATS, Google Sheets, LinkedIn', desc: 'Standardized must-have criteria, structured interview scorecards, and pipeline stages for fair, consistent candidate evaluation.' },
+        { title: 'Multi-Interviewer Scheduling & Comms Kit', tools: 'Google Calendar, Calendly, Gmail', desc: 'Built conflict-free scheduling templates, confirmation packets, and timely status updates to boost candidate experience.' },
+        { title: 'New-Hire Onboarding Checklist & Day-1 Pack', tools: 'Notion, Google Workspace, HRIS', desc: 'Mapped IT access, compliance paperwork, welcome schedule, and 30-60-90 day check-ins for smooth remote onboarding.' }
+      ],
+      growthops: [
+        { title: 'Lead Pipeline & CRM Automation Blueprint', tools: 'HubSpot, Zapier, Google Sheets', desc: 'Mapped lifecycle stages, lead scoring rules, owner routing, and automated follow-up tasks to prevent dropped inbound leads.' },
+        { title: 'Welcome & Lead Nurture Email Sequence', tools: 'HubSpot, Klaviyo, ActiveCampaign', desc: 'Drafted a 5-email educational sequence with clear CTAs, personalization tokens, and reply-based exit triggers.' },
+        { title: 'Campaign UTM Naming & Attribution Sheet', tools: 'GA4, Google Sheets, Looker Studio', desc: 'Standardized UTM tagging conventions and weekly KPI reporting tracking CPL, conversion rate, and channel ROI.' }
+      ],
+      autoai: [
+        { title: 'Reusable AI Prompt Library & Brand-Voice SOP', tools: 'ChatGPT/Gemini, Notion', desc: 'Built structured, QA-tested prompt templates for research, drafting, summarizing, and SOP creation with clear output constraints.' },
+        { title: 'Automated Intake-to-CRM Workflow Map', tools: 'Make/Zapier, Webhooks, Sheets', desc: 'Designed a multi-step automation capturing form submissions, enriching data, creating CRM records, and alerting Slack with error logging.' },
+        { title: 'AI QA Guardrails & Human-in-the-Loop Checklist', tools: 'Google Docs, Notion', desc: 'Established accuracy checks, privacy redaction rules, and client approval steps before sending AI-assisted outputs externally.' }
+      ],
+      leadops: [
+        { title: 'ICP Target Account List & Enrichment Matrix', tools: 'LinkedIn, Apollo, Google Sheets', desc: 'Built a clean, deduplicated prospect list enriched with verified titles, pain-point triggers, company size, and source notes.' },
+        { title: 'Multi-Touch Cold Email & LinkedIn Sequence', tools: 'Instantly/Smartlead, LinkedIn', desc: 'Wrote personalized 4-step outbound cadences focusing on concise value hooks, soft CTAs, and respectful break-up emails.' },
+        { title: 'Outbound KPI & Meeting Booking Tracker', tools: 'HubSpot, Google Sheets', desc: 'Tracked sends, bounce rate, open/reply rate, positive replies, and booked calls to refine targeting weekly.' }
+      ]
+    };
+
+    function getPfState() {
+      try {
+        const raw = localStorage.getItem(PF_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { name: '', role: '', contact: '', bio: '', trackId: 'buildops', projects: [] };
+    }
+    function setPfState(st) {
+      try { localStorage.setItem(PF_STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    function getEarnedCerts() {
+      const list = [];
+      TRACK_STORAGE_MAP.forEach(t => {
+        try {
+          const raw = localStorage.getItem(t.key);
+          if (!raw) return;
+          const s = JSON.parse(raw);
+          if (s && s.finalExam && s.finalExam.passed && s.certId) {
+            const pct = s.finalExam.total ? Math.round((s.finalExam.score / s.finalExam.total) * 100) : 0;
+            list.push({
+              trackId: t.id, academy: t.name, program: t.program, certId: s.certId,
+              name: (s.certName || s.learnerName || '').trim(),
+              score: s.finalExam.score, total: s.finalExam.total, pct: pct,
+              issuedAt: s.issuedAt || '',
+              verifyUrl: CERT_REGISTRY_URL + '?id=' + encodeURIComponent(s.certId)
+            });
+          }
+        } catch (e) {}
+      });
+      return list;
+    }
+    function openPortfolioBuilder() {
+      const sel = document.getElementById('pfTrackSelect');
+      if (sel && !sel.options.length) {
+        sel.innerHTML = TRACK_STORAGE_MAP.map(t => '<option value="' + t.id + '">' + escHtml(t.name) + ' — ' + escHtml(t.program) + '</option>').join('');
+      }
+      const st = getPfState();
+      const certs = getEarnedCerts();
+      if (!st.name && certs.length && certs[0].name) st.name = certs[0].name;
+      if (currentTrackId && !st.projects.length) st.trackId = currentTrackId;
+      document.getElementById('pfName').value = st.name || '';
+      document.getElementById('pfRole').value = st.role || '';
+      document.getElementById('pfContact').value = st.contact || '';
+      document.getElementById('pfBio').value = st.bio || '';
+      if (sel) sel.value = st.trackId || 'buildops';
+      renderPortfolioLists();
+      const m = document.getElementById('portfolioModal');
+      if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    }
+    function closePortfolioBuilder() {
+      const m = document.getElementById('portfolioModal');
+      if (m) { m.classList.add('hidden'); document.body.style.overflow = ''; }
+    }
+    function savePfProfile() {
+      const st = getPfState();
+      st.name = document.getElementById('pfName').value.trim();
+      st.role = document.getElementById('pfRole').value.trim();
+      st.contact = document.getElementById('pfContact').value.trim();
+      st.bio = document.getElementById('pfBio').value.trim();
+      st.trackId = document.getElementById('pfTrackSelect').value;
+      setPfState(st);
+    }
+    function onPfTrackChange() {
+      savePfProfile();
+      const t = TRACK_STORAGE_MAP.find(x => x.id === document.getElementById('pfTrackSelect').value);
+      const hint = document.getElementById('pfTemplateHint');
+      if (hint && t) {
+        hint.textContent = 'Load 3 proven ' + t.name + ' project blueprints, then customize descriptions or add your Google Drive / Notion / Loom / GitHub links.';
+      }
+    }
+    function loadIndustryTemplates() {
+      const tid = document.getElementById('pfTrackSelect').value || 'buildops';
+      const tpls = PF_TEMPLATES[tid] || [];
+      const track = TRACK_STORAGE_MAP.find(x => x.id === tid);
+      const st = getPfState();
+      let added = 0;
+      tpls.forEach(tp => {
+        if (!st.projects.some(p => p.title === tp.title)) {
+          st.projects.push({ title: tp.title, tools: tp.tools, desc: tp.desc, url: '', track: track ? track.name : '' });
+          added++;
+        }
+      });
+      setPfState(st);
+      renderPortfolioLists();
+      const hint = document.getElementById('pfTemplateHint');
+      if (hint) hint.textContent = added ? ('Added ' + added + ' starter project(s) for ' + (track ? track.name : tid) + '! Edit links or add your own below.') : 'Those starter projects are already in your portfolio.';
+    }
+    function addPfProject(e) {
+      if (e) e.preventDefault();
+      const title = document.getElementById('pfProjTitle').value.trim();
+      const tools = document.getElementById('pfProjTools').value.trim();
+      const url = document.getElementById('pfProjUrl').value.trim();
+      const desc = document.getElementById('pfProjDesc').value.trim();
+      if (!title || !desc) return;
+      const track = TRACK_STORAGE_MAP.find(x => x.id === document.getElementById('pfTrackSelect').value);
+      const st = getPfState();
+      st.projects.push({ title: title, tools: tools, url: url, desc: desc, track: track ? track.name : '' });
+      setPfState(st);
+      document.getElementById('pfProjTitle').value = '';
+      document.getElementById('pfProjTools').value = '';
+      document.getElementById('pfProjUrl').value = '';
+      document.getElementById('pfProjDesc').value = '';
+      renderPortfolioLists();
+    }
+    function removePfProject(idx) {
+      const st = getPfState();
+      st.projects.splice(idx, 1);
+      setPfState(st);
+      renderPortfolioLists();
+    }
+    function clearPortfolio() {
+      if (!confirm('Reset your saved portfolio draft? (Your course progress and certificates are NOT affected.)')) return;
+      localStorage.removeItem(PF_STORAGE_KEY);
+      openPortfolioBuilder();
+    }
+    function renderPortfolioLists() {
+      const st = getPfState();
+      const pList = document.getElementById('pfProjList');
+      const pCount = document.getElementById('pfProjCount');
+      pCount.textContent = st.projects.length + (st.projects.length === 1 ? ' project' : ' projects');
+      if (!st.projects.length) {
+        pList.innerHTML = '<div class="p-4 rounded-xl bg-slate-900/70 border border-dashed border-slate-700 text-xs text-slate-400 text-center">No projects added yet. Click <strong>+ Load 3 Starter Projects</strong> above for instant industry blueprints, or add your own work sample.</div>';
+      } else {
+        pList.innerHTML = st.projects.map((p, i) =>
+          '<div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 flex items-start justify-between gap-3">'
+          + '<div class="min-w-0 space-y-1">'
+          + '<div class="text-sm font-extrabold text-white">' + escHtml(p.title) + (p.track ? ' <span class="text-[10px] font-bold text-indigo-300 ml-1">' + escHtml(p.track) + '</span>' : '') + '</div>'
+          + (p.tools ? '<div class="text-[11px] font-semibold text-emerald-300">' + escHtml(p.tools) + '</div>' : '')
+          + '<div class="text-xs text-slate-300 leading-relaxed">' + escHtml(p.desc) + '</div>'
+          + (p.url ? '<a href="' + escHtml(p.url) + '" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-400 underline break-all">' + escHtml(p.url) + '</a>' : '')
+          + '</div>'
+          + '<button type="button" onclick="removePfProject(' + i + ')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-200 text-xs font-bold shrink-0 cursor-pointer" title="Remove">✕</button>'
+          + '</div>'
+        ).join('');
+      }
+      const certs = getEarnedCerts();
+      document.getElementById('pfCertCount').textContent = certs.length + ' verified';
+      const cList = document.getElementById('pfCertList');
+      if (!certs.length) {
+        cList.innerHTML = 'No certificates earned on this device yet—any completed VA Academies Hub track will attach here automatically.';
+      } else {
+        cList.innerHTML = '<div class="flex flex-wrap gap-2">' + certs.map(c =>
+          '<span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">✓ ' + escHtml(c.academy) + ' · ' + escHtml(c.certId) + ' (' + c.pct + '%)</span>'
+        ).join('') + '</div>';
+      }
+    }
+    function buildPortfolioDocHtml() {
+      const st = getPfState();
+      const certs = getEarnedCerts();
+      const name = escHtml(st.name || 'Virtual Assistant Portfolio');
+      const role = escHtml(st.role || 'Certified Virtual Assistant');
+      const bio = escHtml(st.bio || 'Detail-oriented Virtual Assistant trained in modern SOPs, cloud tools, and structured client execution.');
+      const contact = escHtml(st.contact || '');
+      const contactHtml = contact
+        ? (contact.indexOf('@') > -1 && contact.indexOf('http') !== 0
+            ? '<a href="mailto:' + contact + '" style="color:#6ee7b7;text-decoration:none;font-weight:700;">' + contact + '</a>'
+            : '<a href="' + (contact.indexOf('http') === 0 ? contact : 'https://' + contact) + '" target="_blank" rel="noopener" style="color:#6ee7b7;text-decoration:none;font-weight:700;">' + contact + '</a>')
+        : '';
+      const projHtml = st.projects.length
+        ? st.projects.map(p =>
+            '<div style="background:#111c30;border:1px solid #334155;border-radius:14px;padding:18px;margin-bottom:14px;break-inside:avoid;">'
+            + '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;">'
+            + '<h3 style="margin:0;font-size:17px;color:#fff;">' + escHtml(p.title) + '</h3>'
+            + (p.track ? '<span style="font-size:11px;font-weight:700;color:#a5b4fc;text-transform:uppercase;letter-spacing:0.08em;">' + escHtml(p.track) + '</span>' : '')
+            + '</div>'
+            + (p.tools ? '<div style="margin-top:6px;font-size:12px;font-weight:700;color:#6ee7b7;">' + escHtml(p.tools) + '</div>' : '')
+            + '<p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#cbd5e1;">' + escHtml(p.desc) + '</p>'
+            + (p.url ? '<div style="margin-top:10px;"><a href="' + escHtml(p.url) + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:#38bdf8;text-decoration:none;">View Sample Deliverable &rarr;</a></div>' : '')
+            + '</div>'
+          ).join('')
+        : '<p style="color:#94a3b8;font-size:14px;">Portfolio work samples available on request.</p>';
+      const certHtml = certs.length
+        ? '<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:0.14em;color:#6ee7b7;margin:28px 0 12px;">Verified Credentials</h2>'
+          + certs.map(c =>
+            '<div style="background:#0f2922;border:1px solid #059669;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;break-inside:avoid;">'
+            + '<div><div style="font-size:14px;font-weight:800;color:#fff;">' + escHtml(c.program) + '</div>'
+            + '<div style="font-size:12px;color:#a7f3d0;margin-top:2px;">VA Academies Hub · ' + escHtml(c.academy) + ' · Score: ' + c.score + '/' + c.total + ' (' + c.pct + '%) · ID: <code style="font-family:monospace;">' + escHtml(c.certId) + '</code></div></div>'
+            + '<a href="' + c.verifyUrl + '" target="_blank" rel="noopener" style="padding:7px 14px;border-radius:8px;background:#10b981;color:#022c22;font-size:12px;font-weight:800;text-decoration:none;">Verify Live &rarr;</a></div>'
+          ).join('')
+        : '';
+      return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />'
+        + '<title>' + name + ' — ' + role + ' Portfolio</title>'
+        + '<style>body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Inter,system-ui,-apple-system,sans-serif;padding:32px 18px;}'
+        + '.wrap{max-width:860px;margin:0 auto;}@media print{body{background:#fff;color:#0f172a;padding:12px;}'
+        + 'div,h3,p,a{color:#0f172a !important;background:#fff !important;border-color:#cbd5e1 !important;}}</style></head>'
+        + '<body><div class="wrap">'
+        + '<div style="padding-bottom:22px;border-bottom:1px solid #334155;">'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#f59e0b;">Professional Work Portfolio</div>'
+        + '<h1 style="margin:6px 0 4px;font-size:32px;font-weight:800;color:#fff;">' + name + '</h1>'
+        + '<div style="font-size:16px;font-weight:600;color:#94a3b8;">' + role + '</div>'
+        + '<p style="margin:14px 0 10px;font-size:14px;line-height:1.65;color:#cbd5e1;max-width:680px;">' + bio + '</p>'
+        + (contactHtml ? '<div style="font-size:13px;">' + contactHtml + '</div>' : '')
+        + '</div>'
+        + '<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:0.14em;color:#a5b4fc;margin:26px 0 12px;">Selected Projects &amp; SOP Samples</h2>'
+        + projHtml + certHtml
+        + '<div style="margin-top:32px;padding-top:14px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;text-align:center;">Built with VA Academies Hub · Free 12-Track Virtual Assistant Training</div>'
+        + '</div></body></html>';
+    }
+    function downloadPortfolioHtml() {
+      savePfProfile();
+      const st = getPfState();
+      const slug = (st.name || 'va-portfolio').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'va-portfolio';
+      const blob = new Blob([buildPortfolioDocHtml()], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = slug + '-portfolio.html';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+    function previewPrintPortfolio() {
+      savePfProfile();
+      const w = window.open('', '_blank');
+      if (!w) { alert('Please allow pop-ups to preview and print your portfolio PDF.'); return; }
+      w.document.open();
+      w.document.write(buildPortfolioDocHtml());
+      w.document.close();
+      setTimeout(() => w.print(), 350);
+    }
+    function copyPortfolioSummary(btn) {
+      savePfProfile();
+      const st = getPfState();
+      const certs = getEarnedCerts();
+      const lines = [];
+      if (st.name || st.role) lines.push((st.name || 'Virtual Assistant') + (st.role ? ' — ' + st.role : ''));
+      if (st.bio) lines.push(st.bio);
+      if (st.projects.length) {
+        lines.push('', 'PORTFOLIO SAMPLES:');
+        st.projects.forEach(p => {
+          lines.push('• ' + p.title + (p.tools ? ' (' + p.tools + ')' : '') + ': ' + p.desc + (p.url ? ' [' + p.url + ']' : ''));
+        });
+      }
+      if (certs.length) {
+        lines.push('', 'VERIFIED CREDENTIALS:');
+        certs.forEach(c => lines.push('• ' + c.program + ' — ' + c.certId + ' (' + c.pct + '%) | Verify: ' + c.verifyUrl));
+      }
+      if (st.contact) lines.push('', 'Contact: ' + st.contact);
+      copyCertText(lines.join('\n'), btn);
+    }
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePortfolioBuilder(); });
+    document.addEventListener('click', ev => { const m = document.getElementById('portfolioModal'); if (m && ev.target === m) closePortfolioBuilder(); });
 
     function openSidebar() {
       document.getElementById('trackSidebar').classList.add('open');
