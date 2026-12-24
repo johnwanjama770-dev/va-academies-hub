@@ -4,7 +4,7 @@
 
 - **Live Portal:** https://vaacademieshub.github.io/va-academies-hub/
 - **Certificate Verification:** https://vaacademieshub.github.io/va-academies-hub/verify.html
-- **Optional Tip Jar (Ko-fi):** https://ko-fi.com/buildopsacademy
+- **Optional Tip Jar (BuyMeSoda):** https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2
 
 ## Included Career Tracks
 1. **BuildOps Academy** — Construction Administrative Assistant Mastery
