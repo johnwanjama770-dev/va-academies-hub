@@ -874,14 +874,14 @@
   </div>
 
 
-  <!-- Effortless Industry Portfolio Builder Modal (All 12 Tracks) -->
+  <!-- Evidence-Based Industry Portfolio Builder Modal (All 12 Tracks) -->
   <div id="portfolioModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="portfolioTitle">
     <div class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-5 sm:p-6 text-slate-100">
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-indigo-400">VA Academies Hub · Career Toolkit</div>
-          <h2 id="portfolioTitle" class="text-xl font-extrabold text-white mt-0.5">Industry Portfolio Builder</h2>
-          <p class="text-xs text-slate-400 mt-1">Build a clean, employer-ready portfolio tailored to your VA niche. Your verified certificates from this device attach automatically—saved privately in your browser.</p>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-indigo-400">VA Academies Hub · Evidence Portfolio</div>
+          <h2 id="portfolioTitle" class="text-xl font-extrabold text-white mt-0.5">Proof-Based Industry Portfolio Builder</h2>
+          <p class="text-xs text-slate-400 mt-1">Show real proof employers can trust—not just text claims. Upload redacted screenshots, embed Loom/YouTube walkthroughs, highlight measurable KPIs, and auto-attach your verified certificates.</p>
         </div>
         <button type="button" onclick="closePortfolioBuilder()" aria-label="Close Portfolio Builder" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold shrink-0 cursor-pointer">✕</button>
       </div>
@@ -895,7 +895,7 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Target Role / Headline</label>
-          <input id="pfRole" type="text" oninput="savePfProfile()" placeholder="e.g. Certified Construction Admin VA"
+          <input id="pfRole" type="text" oninput="savePfProfile()" placeholder="e.g. Certified Executive VA &amp; Inbox Systems Specialist"
             class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400" />
         </div>
         <div>
@@ -910,34 +910,78 @@
         </div>
         <div class="sm:col-span-2">
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Short Executive Bio (2–3 sentences)</label>
-          <textarea id="pfBio" rows="2" oninput="savePfProfile()" placeholder="Summarize the workflows you handle, tools you use, and the value you bring to clients or teams..."
+          <textarea id="pfBio" rows="2" oninput="savePfProfile()" placeholder="Summarize the workflows you handle, measurable wins, tools you use, and the value you bring..."
             class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none focus:border-indigo-400"></textarea>
         </div>
       </div>
 
-      <!-- 1-Click Industry Starter Templates -->
-      <div class="mt-5 p-4 rounded-xl bg-indigo-500/10 border border-indigo-400/30 flex flex-wrap items-center justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-xs font-extrabold text-indigo-200">Make it effortless: Start with industry templates</div>
-          <div id="pfTemplateHint" class="text-[11px] text-slate-300 mt-0.5">Load 3 proven project blueprints for your selected track, then customize the summary or add your Google Drive / Notion / Loom / GitHub links.</div>
+      <!-- Industry Proof Guide + 1-Click Starter Templates -->
+      <div class="mt-5 p-4 rounded-xl bg-indigo-500/10 border border-indigo-400/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-indigo-200">What proof employers actually trust in this niche</div>
+            <div id="pfTemplateHint" class="text-[11px] text-slate-300 mt-0.5">Load 3 starter project blueprints, then click <strong>Edit</strong> on any card to attach redacted screenshots, a Loom walkthrough, and real KPIs.</div>
+          </div>
+          <button type="button" onclick="loadIndustryTemplates()" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold shrink-0 cursor-pointer transition">+ Load 3 Starter Projects</button>
         </div>
-        <button type="button" onclick="loadIndustryTemplates()" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold shrink-0 cursor-pointer transition">+ Load 3 Starter Projects</button>
+        <div id="pfProofChecklist" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]"></div>
       </div>
 
-      <!-- Quick Add Project Form -->
+      <!-- Add / Edit Proof Case Study Form -->
       <div class="mt-5 pt-4 border-t border-slate-800">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">Add a Portfolio Sample / Case Study</h3>
-        <form onsubmit="addPfProject(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="pfProjTitle" type="text" required placeholder="Project title (e.g. Monthly RFI &amp; Submittal Tracker)"
-            class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
-          <input id="pfProjTools" type="text" placeholder="Tools used (e.g. Procore, Google Sheets, Slack)"
-            class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
-          <input id="pfProjUrl" type="url" placeholder="Optional live/sample link (https://drive.google.com/... or Notion/Loom)"
-            class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
-          <textarea id="pfProjDesc" rows="2" required placeholder="What problem did you solve? What deliverable did you build? Include measurable impact if available."
-            class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400"></textarea>
-          <div class="sm:col-span-2 flex justify-end">
-            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition">+ Add Project to Portfolio</button>
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 id="pfFormHeading" class="text-xs font-bold uppercase tracking-wider text-slate-300">Add a Proof Case Study / Work Sample</h3>
+          <button id="pfCancelEditBtn" type="button" onclick="cancelEditPfProject()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer">Cancel Edit</button>
+        </div>
+        <form onsubmit="addPfProject(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="pfProjTitle" type="text" required placeholder="Project title (e.g. Executive Inbox Zero &amp; Priority Triage System)"
+              class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
+            <select id="pfProjType" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400">
+              <option value="Before & After">Proof Type: Before &amp; After</option>
+              <option value="Video Walkthrough">Proof Type: Video Walkthrough</option>
+              <option value="Live SOP / Tracker">Proof Type: Live SOP / Tracker</option>
+              <option value="Dashboard / Report">Proof Type: Dashboard / Report</option>
+              <option value="Client Case Study">Proof Type: Client Case Study</option>
+              <option value="Mock Deliverable">Proof Type: Mock Deliverable</option>
+            </select>
+            <input id="pfProjTools" type="text" placeholder="Tools used (e.g. Google Workspace, Notion, Loom)"
+              class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400" />
+            <input id="pfProjMetric" type="text" placeholder="Measurable result / KPI (e.g. 420 unread → 0 daily; -60% reply time)"
+              class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-emerald-400" />
+            <input id="pfProjVideo" type="url" placeholder="Video walkthrough URL (Loom, YouTube, Vimeo, or Drive — embedded live)"
+              class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-sky-400" />
+            <input id="pfProjUrl" type="url" placeholder="Live sample / doc link (Google Drive, Sheet, Notion, Figma, GitHub)"
+              class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-sky-400" />
+          </div>
+          <textarea id="pfProjDesc" rows="2" required placeholder="Situation → Action → Verified Outcome. Briefly explain what you built and how a client can verify it from your screenshots or video."
+            class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none focus:border-indigo-400"></textarea>
+
+          <!-- Real Screenshot / Image Uploader (Client-side compressed, up to 4 per project) -->
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-dashed border-slate-600 hover:border-indigo-400/70 transition"
+               ondragover="event.preventDefault(); this.classList.add('border-indigo-400');"
+               ondragleave="this.classList.remove('border-indigo-400');"
+               ondrop="handlePfDrop(event)">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-slate-300">
+                <strong class="text-white">📸 Attach Proof Screenshots / Mockups</strong>
+                <span class="text-slate-400"> (up to 4 images per project · auto-compressed for fast loading &amp; offline sharing)</span>
+              </div>
+              <label class="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/50 text-indigo-200 text-xs font-bold cursor-pointer transition">
+                + Upload Images
+                <input id="pfImgInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" onchange="handlePfImageFiles(this.files)" />
+              </label>
+            </div>
+            <div id="pfDraftImgList" class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div id="pfImgStatus" class="text-[11px] text-slate-400 mt-1.5"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+              <input id="pfProjRedacted" type="checkbox" class="rounded border-slate-600 bg-slate-900 accent-emerald-500" checked />
+              <span>🔒 Client data anonymized / redacted (or mock sample) — safe to share publicly</span>
+            </label>
+            <button id="pfSubmitBtn" type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition">+ Add Project to Portfolio</button>
           </div>
         </form>
       </div>
@@ -945,7 +989,7 @@
       <!-- Current Projects List -->
       <div class="mt-5 pt-4 border-t border-slate-800">
         <div class="flex items-center justify-between gap-2 mb-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Your Portfolio Projects</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Your Proof Projects</h3>
           <span id="pfProjCount" class="text-[11px] font-bold text-slate-400">0 projects</span>
         </div>
         <div id="pfProjList" class="space-y-2.5"></div>
@@ -962,7 +1006,10 @@
 
       <!-- Export Bar -->
       <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
-        <button type="button" onclick="clearPortfolio()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-slate-300 hover:text-rose-200 text-xs font-bold cursor-pointer">Reset Draft</button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearPortfolio()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-slate-300 hover:text-rose-200 text-xs font-bold cursor-pointer">Reset Draft</button>
+          <span id="pfStorageNote" class="text-[11px] text-slate-500 hidden sm:inline"></span>
+        </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="copyPortfolioSummary(this)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 text-xs font-extrabold cursor-pointer transition">📋 Copy Summary for CV/Upwork</button>
           <button type="button" onclick="previewPrintPortfolio()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold cursor-pointer transition">🖨 Preview / Save PDF</button>
@@ -26450,6 +26497,143 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       });
       return list;
     }
+    const PF_PROOF_IDEAS = {
+      buildops:   ['Redacted RFI & Submittal Log screenshot', 'COI Expiration Tracker (color-coded)', '60-sec Loom walking through Procore/Sheets folder tree'],
+      execdesk:   ['Before & After Inbox Zero screenshot (redacted)', 'Color-coded multi-time-zone calendar week', '60-sec Loom: daily BLUF executive brief workflow'],
+      realtyops:  ['Contract-to-close milestone timeline screenshot', 'Disclosures & inspection checklist (redacted)', 'Mock property launch folder / MLS prep sheet'],
+      meddesk:    ['De-identified EHR scheduling grid mockup', 'Insurance eligibility verification checklist', 'HIPAA-safe patient intake SOP walkthrough'],
+      shopops:    ['Shopify order/fulfillment workflow screenshot', 'Klaviyo abandoned-cart flow screenshot', 'Customer ticket macros & SLA summary sheet'],
+      ledgerops:  ['Mock bank reconciliation screenshot (anonymized)', 'Month-end close checklist & AP aging tracker', '60-sec Loom explaining QuickBooks categorization'],
+      contentops: ['30-day content calendar screenshot', 'Before/after engagement analytics dashboard', 'Sample brand-consistent Canva carousel mockups'],
+      lexdesk:    ['Redacted matter docket / deadline calendar', 'Mock client intake & conflict-check form', 'Legal billing time-entry SOP walkthrough'],
+      talentops:  ['Mock ATS candidate pipeline board screenshot', 'Interview scorecard & scheduling tracker', 'New-hire onboarding checklist (anonymized)'],
+      growthops:  ['CRM pipeline automation flowchart screenshot', 'Email nurture sequence & UTM tracking sheet', '60-sec Loom walking through lead handoff'],
+      autoai:     ['Make / Zapier / n8n workflow map screenshot', '60-sec Loom showing live AI prompt/automation run', 'Before vs. after manual hours saved table'],
+      leadops:    ['Enriched B2B prospect list sample (10 redacted rows)', 'Multi-touch outbound sequence screenshot', 'Reply-rate & booked-calls tracker visual']
+    };
+    let pfDraftImages = [];
+    let pfEditingIdx = -1;
+
+    function getVideoEmbedUrl(rawUrl) {
+      const u = String(rawUrl || '').trim();
+      if (!u) return '';
+      let m;
+      // Loom
+      m = u.match(/loom\.com\/share\/([a-zA-Z0-9]+)/i);
+      if (m) return 'https://www.loom.com/embed/' + m[1];
+      m = u.match(/loom\.com\/embed\/([a-zA-Z0-9]+)/i);
+      if (m) return u;
+      // YouTube
+      m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-](6,))/i);
+      if (m) return 'https://www.youtube.com/embed/' + m[1];
+      // Vimeo
+      m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+      if (m) return 'https://player.vimeo.com/video/' + m[1];
+      // Google Drive preview
+      m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+      return '';
+    }
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            const maxW = 1080;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.76));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    async function handlePfImageFiles(fileList) {
+      const status = document.getElementById('pfImgStatus');
+      if (!fileList || !fileList.length) return;
+      const slotsLeft = 4 - pfDraftImages.length;
+      if (slotsLeft <= 0) {
+        if (status) status.textContent = 'Limit reached: max 4 screenshots per project.';
+        return;
+      }
+      const toProcess = Array.from(fileList).slice(0, slotsLeft);
+      if (status) status.textContent = 'Compressing ' + toProcess.length + ' image(s) for fast sharing...';
+      for (const f of toProcess) {
+        if (!f.type.startsWith('image/')) continue;
+        try {
+          const dataUrl = await compressImageFile(f);
+          pfDraftImages.push({ dataUrl: dataUrl, caption: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 80) });
+        } catch (err) {}
+      }
+      const inp = document.getElementById('pfImgInput');
+      if (inp) inp.value = '';
+      if (status) status.textContent = pfDraftImages.length + '/4 image(s) attached (compressed & ready for offline HTML/PDF export).';
+      renderPfDraftImages();
+    }
+    function handlePfDrop(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('border-indigo-400');
+      if (ev.dataTransfer && ev.dataTransfer.files) handlePfImageFiles(ev.dataTransfer.files);
+    }
+    function updateDraftImgCaption(idx, val) {
+      if (pfDraftImages[idx]) pfDraftImages[idx].caption = String(val || '').slice(0, 120);
+    }
+    function removeDraftImg(idx) {
+      pfDraftImages.splice(idx, 1);
+      renderPfDraftImages();
+      const status = document.getElementById('pfImgStatus');
+      if (status) status.textContent = pfDraftImages.length ? (pfDraftImages.length + '/4 image(s) attached.') : '';
+    }
+    function renderPfDraftImages() {
+      const box = document.getElementById('pfDraftImgList');
+      if (!box) return;
+      if (!pfDraftImages.length) { box.innerHTML = ''; return; }
+      box.innerHTML = pfDraftImages.map((im, i) =>
+        '<div class="flex items-center gap-2 p-2 rounded-lg bg-slate-800/80 border border-slate-700">'
+        + '<img src="' + im.dataUrl + '" alt="proof" class="w-14 h-10 object-cover rounded border border-slate-600 shrink-0" />'
+        + '<input type="text" value="' + escHtml(im.caption || '') + '" oninput="updateDraftImgCaption(' + i + ', this.value)" placeholder="Caption (e.g. After: Inbox Zero)" class="flex-1 min-w-0 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] text-white outline-none focus:border-indigo-400" />'
+        + '<button type="button" onclick="removeDraftImg(' + i + ')" class="px-1.5 py-1 rounded text-slate-400 hover:text-rose-300 text-xs font-bold cursor-pointer" title="Remove image">✕</button>'
+        + '</div>'
+      ).join('');
+    }
+    function safeSetPfState(st) {
+      try {
+        localStorage.setItem(PF_STORAGE_KEY, JSON.stringify(st));
+        updatePfStorageNote();
+        return true;
+      } catch (e) {
+        alert('Browser storage is full due to many large images. Try removing a few screenshots or exporting your HTML portfolio now.');
+        return false;
+      }
+    }
+    function updatePfStorageNote() {
+      const el = document.getElementById('pfStorageNote');
+      if (!el) return;
+      try {
+        const raw = localStorage.getItem(PF_STORAGE_KEY) || '';
+        const kb = Math.round(raw.length / 1024);
+        el.textContent = kb > 0 ? ('Draft size: ' + (kb > 1024 ? (kb/1024).toFixed(1) + ' MB' : kb + ' KB') + ' saved locally') : '';
+      } catch (e) {}
+    }
+    function renderProofChecklist(tid) {
+      const el = document.getElementById('pfProofChecklist');
+      if (!el) return;
+      const ideas = PF_PROOF_IDEAS[tid] || PF_PROOF_IDEAS.execdesk;
+      el.innerHTML = ideas.map(txt =>
+        '<div class="p-2 rounded-lg bg-slate-900/70 border border-indigo-400/20 text-slate-200 flex items-start gap-1.5">'
+        + '<span class="text-emerald-400 font-bold">✓</span><span>' + escHtml(txt) + '</span></div>'
+      ).join('');
+    }
     function openPortfolioBuilder() {
       const sel = document.getElementById('pfTrackSelect');
       if (sel && !sel.options.length) {
@@ -26464,7 +26648,9 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       document.getElementById('pfContact').value = st.contact || '';
       document.getElementById('pfBio').value = st.bio || '';
       if (sel) sel.value = st.trackId || 'buildops';
+      renderProofChecklist(sel ? sel.value : 'buildops');
       renderPortfolioLists();
+      updatePfStorageNote();
       const m = document.getElementById('portfolioModal');
       if (m) { m.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
     }
@@ -26479,14 +26665,16 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       st.contact = document.getElementById('pfContact').value.trim();
       st.bio = document.getElementById('pfBio').value.trim();
       st.trackId = document.getElementById('pfTrackSelect').value;
-      setPfState(st);
+      safeSetPfState(st);
     }
     function onPfTrackChange() {
       savePfProfile();
-      const t = TRACK_STORAGE_MAP.find(x => x.id === document.getElementById('pfTrackSelect').value);
+      const tid = document.getElementById('pfTrackSelect').value;
+      renderProofChecklist(tid);
+      const t = TRACK_STORAGE_MAP.find(x => x.id === tid);
       const hint = document.getElementById('pfTemplateHint');
       if (hint && t) {
-        hint.textContent = 'Load 3 proven ' + t.name + ' project blueprints, then customize descriptions or add your Google Drive / Notion / Loom / GitHub links.';
+        hint.textContent = 'Load 3 ' + t.name + ' blueprints, then click Edit on any card to attach screenshots, a Loom/YouTube walkthrough, and real KPIs.';
       }
     }
     function loadIndustryTemplates() {
@@ -26497,41 +26685,93 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       let added = 0;
       tpls.forEach(tp => {
         if (!st.projects.some(p => p.title === tp.title)) {
-          st.projects.push({ title: tp.title, tools: tp.tools, desc: tp.desc, url: '', track: track ? track.name : '' });
+          st.projects.push({ title: tp.title, type: 'Mock Deliverable', tools: tp.tools, metric: '', videoUrl: '', url: '', desc: tp.desc, redacted: true, images: [], track: track ? track.name : '' });
           added++;
         }
       });
-      setPfState(st);
+      safeSetPfState(st);
       renderPortfolioLists();
       const hint = document.getElementById('pfTemplateHint');
-      if (hint) hint.textContent = added ? ('Added ' + added + ' starter project(s) for ' + (track ? track.name : tid) + '! Edit links or add your own below.') : 'Those starter projects are already in your portfolio.';
+      if (hint) hint.textContent = added ? ('Added ' + added + ' starter project(s)! Click Edit on any card to attach screenshots, Loom video, or measurable results.') : 'Those starter projects are already in your portfolio.';
     }
+    function resetPfForm() {
+      pfEditingIdx = -1;
+      pfDraftImages = [];
+      document.getElementById('pfProjTitle').value = '';
+      document.getElementById('pfProjType').value = 'Before & After';
+      document.getElementById('pfProjTools').value = '';
+      document.getElementById('pfProjMetric').value = '';
+      document.getElementById('pfProjVideo').value = '';
+      document.getElementById('pfProjUrl').value = '';
+      document.getElementById('pfProjDesc').value = '';
+      document.getElementById('pfProjRedacted').checked = true;
+      document.getElementById('pfImgStatus').textContent = '';
+      document.getElementById('pfFormHeading').textContent = 'Add a Proof Case Study / Work Sample';
+      document.getElementById('pfSubmitBtn').textContent = '+ Add Project to Portfolio';
+      document.getElementById('pfCancelEditBtn').classList.add('hidden');
+      renderPfDraftImages();
+    }
+    function editPfProject(idx) {
+      const st = getPfState();
+      const p = st.projects[idx];
+      if (!p) return;
+      pfEditingIdx = idx;
+      pfDraftImages = Array.isArray(p.images) ? p.images.map(im => ({ dataUrl: im.dataUrl, caption: im.caption || '' })) : [];
+      document.getElementById('pfProjTitle').value = p.title || '';
+      document.getElementById('pfProjType').value = p.type || 'Client Case Study';
+      document.getElementById('pfProjTools').value = p.tools || '';
+      document.getElementById('pfProjMetric').value = p.metric || '';
+      document.getElementById('pfProjVideo').value = p.videoUrl || '';
+      document.getElementById('pfProjUrl').value = p.url || '';
+      document.getElementById('pfProjDesc').value = p.desc || '';
+      document.getElementById('pfProjRedacted').checked = p.redacted !== false;
+      document.getElementById('pfFormHeading').textContent = 'Editing: ' + (p.title || 'Project');
+      document.getElementById('pfSubmitBtn').textContent = '💾 Save Project Changes';
+      document.getElementById('pfCancelEditBtn').classList.remove('hidden');
+      document.getElementById('pfImgStatus').textContent = pfDraftImages.length ? (pfDraftImages.length + '/4 image(s) attached.') : '';
+      renderPfDraftImages();
+      document.getElementById('pfFormHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function cancelEditPfProject() { resetPfForm(); }
     function addPfProject(e) {
       if (e) e.preventDefault();
       const title = document.getElementById('pfProjTitle').value.trim();
+      const type = document.getElementById('pfProjType').value;
       const tools = document.getElementById('pfProjTools').value.trim();
+      const metric = document.getElementById('pfProjMetric').value.trim();
+      const videoUrl = document.getElementById('pfProjVideo').value.trim();
       const url = document.getElementById('pfProjUrl').value.trim();
       const desc = document.getElementById('pfProjDesc').value.trim();
+      const redacted = document.getElementById('pfProjRedacted').checked;
       if (!title || !desc) return;
       const track = TRACK_STORAGE_MAP.find(x => x.id === document.getElementById('pfTrackSelect').value);
       const st = getPfState();
-      st.projects.push({ title: title, tools: tools, url: url, desc: desc, track: track ? track.name : '' });
-      setPfState(st);
-      document.getElementById('pfProjTitle').value = '';
-      document.getElementById('pfProjTools').value = '';
-      document.getElementById('pfProjUrl').value = '';
-      document.getElementById('pfProjDesc').value = '';
+      const obj = {
+        title: title, type: type, tools: tools, metric: metric,
+        videoUrl: videoUrl, url: url, desc: desc, redacted: redacted,
+        images: pfDraftImages.slice(0, 4),
+        track: (pfEditingIdx >= 0 && st.projects[pfEditingIdx] && st.projects[pfEditingIdx].track) ? st.projects[pfEditingIdx].track : (track ? track.name : '')
+      };
+      if (pfEditingIdx >= 0 && st.projects[pfEditingIdx]) {
+        st.projects[pfEditingIdx] = obj;
+      } else {
+        st.projects.push(obj);
+      }
+      if (!safeSetPfState(st)) return;
+      resetPfForm();
       renderPortfolioLists();
     }
     function removePfProject(idx) {
       const st = getPfState();
       st.projects.splice(idx, 1);
-      setPfState(st);
+      safeSetPfState(st);
+      if (pfEditingIdx === idx) resetPfForm();
       renderPortfolioLists();
     }
     function clearPortfolio() {
       if (!confirm('Reset your saved portfolio draft? (Your course progress and certificates are NOT affected.)')) return;
       localStorage.removeItem(PF_STORAGE_KEY);
+      resetPfForm();
       openPortfolioBuilder();
     }
     function renderPortfolioLists() {
@@ -26540,19 +26780,33 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       const pCount = document.getElementById('pfProjCount');
       pCount.textContent = st.projects.length + (st.projects.length === 1 ? ' project' : ' projects');
       if (!st.projects.length) {
-        pList.innerHTML = '<div class="p-4 rounded-xl bg-slate-900/70 border border-dashed border-slate-700 text-xs text-slate-400 text-center">No projects added yet. Click <strong>+ Load 3 Starter Projects</strong> above for instant industry blueprints, or add your own work sample.</div>';
+        pList.innerHTML = '<div class="p-4 rounded-xl bg-slate-900/70 border border-dashed border-slate-700 text-xs text-slate-400 text-center">No proof projects added yet. Load 3 starter blueprints above or upload screenshots/videos for your first real-world sample.</div>';
       } else {
-        pList.innerHTML = st.projects.map((p, i) =>
-          '<div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 flex items-start justify-between gap-3">'
-          + '<div class="min-w-0 space-y-1">'
-          + '<div class="text-sm font-extrabold text-white">' + escHtml(p.title) + (p.track ? ' <span class="text-[10px] font-bold text-indigo-300 ml-1">' + escHtml(p.track) + '</span>' : '') + '</div>'
-          + (p.tools ? '<div class="text-[11px] font-semibold text-emerald-300">' + escHtml(p.tools) + '</div>' : '')
-          + '<div class="text-xs text-slate-300 leading-relaxed">' + escHtml(p.desc) + '</div>'
-          + (p.url ? '<a href="' + escHtml(p.url) + '" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-400 underline break-all">' + escHtml(p.url) + '</a>' : '')
-          + '</div>'
-          + '<button type="button" onclick="removePfProject(' + i + ')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-200 text-xs font-bold shrink-0 cursor-pointer" title="Remove">✕</button>'
-          + '</div>'
-        ).join('');
+        pList.innerHTML = st.projects.map((p, i) => {
+          const imgs = Array.isArray(p.images) ? p.images : [];
+          const hasVid = !!getVideoEmbedUrl(p.videoUrl) || !!p.videoUrl;
+          return '<div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">'
+            + '<div class="flex items-start justify-between gap-3">'
+            + '<div class="min-w-0 space-y-1">'
+            + '<div class="flex flex-wrap items-center gap-1.5">'
+            + '<span class="text-sm font-extrabold text-white">' + escHtml(p.title) + '</span>'
+            + (p.type ? '<span class="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[10px] font-bold">' + escHtml(p.type) + '</span>' : '')
+            + (p.redacted !== false ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold">🔒 Client-Safe</span>' : '')
+            + (hasVid ? '<span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-[10px] font-bold">🎥 Video</span>' : '')
+            + (imgs.length ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[10px] font-bold">📸 ' + imgs.length + '</span>' : '')
+            + '</div>'
+            + (p.metric ? '<div class="text-[11px] font-extrabold text-emerald-300">📊 ' + escHtml(p.metric) + '</div>' : '')
+            + (p.tools ? '<div class="text-[11px] font-semibold text-slate-400">' + escHtml(p.tools) + (p.track ? ' · ' + escHtml(p.track) : '') + '</div>' : '')
+            + '<div class="text-xs text-slate-300 leading-relaxed">' + escHtml(p.desc) + '</div>'
+            + (p.url ? '<a href="' + escHtml(p.url) + '" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-sky-400 underline break-all">' + escHtml(p.url) + '</a>' : '')
+            + '</div>'
+            + '<div class="flex items-center gap-1.5 shrink-0">'
+            + '<button type="button" onclick="editPfProject(' + i + ')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-500/30 text-slate-200 text-[11px] font-bold cursor-pointer">Edit</button>'
+            + '<button type="button" onclick="removePfProject(' + i + ')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-200 text-xs font-bold cursor-pointer" title="Remove">✕</button>'
+            + '</div></div>'
+            + (imgs.length ? '<div class="flex gap-2 overflow-x-auto pt-1">' + imgs.map(im => '<div class="shrink-0 w-24"><img src="' + im.dataUrl + '" alt="' + escHtml(im.caption || 'Proof') + '" class="w-24 h-16 object-cover rounded-lg border border-slate-700" /><div class="text-[9px] text-slate-400 truncate mt-0.5">' + escHtml(im.caption || '') + '</div></div>').join('') + '</div>' : '')
+            + '</div>';
+        }).join('');
       }
       const certs = getEarnedCerts();
       document.getElementById('pfCertCount').textContent = certs.length + ' verified';
@@ -26570,7 +26824,7 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       const certs = getEarnedCerts();
       const name = escHtml(st.name || 'Virtual Assistant Portfolio');
       const role = escHtml(st.role || 'Certified Virtual Assistant');
-      const bio = escHtml(st.bio || 'Detail-oriented Virtual Assistant trained in modern SOPs, cloud tools, and structured client execution.');
+      const bio = escHtml(st.bio || 'Detail-oriented Virtual Assistant trained in modern SOPs, cloud tools, and measurable client execution.');
       const contact = escHtml(st.contact || '');
       const contactHtml = contact
         ? (contact.indexOf('@') > -1 && contact.indexOf('http') !== 0
@@ -26578,20 +26832,41 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
             : '<a href="' + (contact.indexOf('http') === 0 ? contact : 'https://' + contact) + '" target="_blank" rel="noopener" style="color:#6ee7b7;text-decoration:none;font-weight:700;">' + contact + '</a>')
         : '';
       const projHtml = st.projects.length
-        ? st.projects.map(p =>
-            '<div style="background:#111c30;border:1px solid #334155;border-radius:14px;padding:18px;margin-bottom:14px;break-inside:avoid;">'
-            + '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;">'
-            + '<h3 style="margin:0;font-size:17px;color:#fff;">' + escHtml(p.title) + '</h3>'
-            + (p.track ? '<span style="font-size:11px;font-weight:700;color:#a5b4fc;text-transform:uppercase;letter-spacing:0.08em;">' + escHtml(p.track) + '</span>' : '')
-            + '</div>'
-            + (p.tools ? '<div style="margin-top:6px;font-size:12px;font-weight:700;color:#6ee7b7;">' + escHtml(p.tools) + '</div>' : '')
-            + '<p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#cbd5e1;">' + escHtml(p.desc) + '</p>'
-            + (p.url ? '<div style="margin-top:10px;"><a href="' + escHtml(p.url) + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:#38bdf8;text-decoration:none;">View Sample Deliverable &rarr;</a></div>' : '')
-            + '</div>'
-          ).join('')
+        ? st.projects.map(p => {
+            const imgs = Array.isArray(p.images) ? p.images : [];
+            const embed = getVideoEmbedUrl(p.videoUrl);
+            const badges = (p.type ? '<span style="padding:3px 9px;border-radius:999px;background:#1e1b4b;border:1px solid #4338ca;color:#c7d2fe;font-size:10px;font-weight:700;">' + escHtml(p.type) + '</span>' : '')
+              + (p.redacted !== false ? '<span style="padding:3px 9px;border-radius:999px;background:#052e16;border:1px solid #059669;color:#6ee7b7;font-size:10px;font-weight:700;">&#128274; Client-Safe / Redacted</span>' : '')
+              + (p.track ? '<span style="padding:3px 9px;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#94a3b8;font-size:10px;font-weight:700;">' + escHtml(p.track) + '</span>' : '');
+            const galleryHtml = imgs.length
+              ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px;">'
+                + imgs.map(im =>
+                    '<figure style="margin:0;background:#0b1220;border:1px solid #334155;border-radius:10px;overflow:hidden;cursor:zoom-in;" onclick="openLb(this.querySelector(\'img\').src, this.dataset.cap)" data-cap="' + escHtml(im.caption || p.title) + '">'
+                    + '<img src="' + im.dataUrl + '" alt="' + escHtml(im.caption || p.title) + '" style="width:100%;height:175px;object-fit:cover;display:block;" />'
+                    + (im.caption ? '<figcaption style="padding:7px 9px;font-size:11px;color:#cbd5e1;">' + escHtml(im.caption) + '</figcaption>' : '')
+                    + '</figure>'
+                  ).join('')
+                + '</div>'
+              : '';
+            const videoHtml = embed
+              ? '<div style="margin-top:14px;"><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #334155;background:#000;">'
+                + '<iframe src="' + escHtml(embed) + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe></div>'
+                + '<div style="margin-top:6px;font-size:12px;"><a href="' + escHtml(p.videoUrl) + '" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;font-weight:700;">Open Walkthrough Video &rarr;</a></div></div>'
+              : (p.videoUrl ? '<div style="margin-top:12px;"><a href="' + escHtml(p.videoUrl) + '" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#0c4a6e;color:#e0f2fe;font-size:12px;font-weight:700;text-decoration:none;">&#127909; Watch Walkthrough Video &rarr;</a></div>' : '');
+            return '<div style="background:#111c30;border:1px solid #334155;border-radius:16px;padding:22px;margin-bottom:18px;break-inside:avoid;">'
+              + '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">'
+              + '<h3 style="margin:0;font-size:19px;color:#fff;">' + escHtml(p.title) + '</h3>'
+              + '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + badges + '</div></div>'
+              + (p.metric ? '<div style="margin-top:10px;padding:8px 12px;border-radius:10px;background:#052e16;border:1px solid #047857;color:#a7f3d0;font-size:13px;font-weight:800;">&#128202; Verified Impact: ' + escHtml(p.metric) + '</div>' : '')
+              + (p.tools ? '<div style="margin-top:8px;font-size:12px;font-weight:700;color:#93c5fd;">Tools: ' + escHtml(p.tools) + '</div>' : '')
+              + '<p style="margin:10px 0 0;font-size:14px;line-height:1.65;color:#cbd5e1;">' + escHtml(p.desc) + '</p>'
+              + galleryHtml + videoHtml
+              + (p.url ? '<div style="margin-top:12px;"><a href="' + escHtml(p.url) + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:#38bdf8;text-decoration:none;">Open Live Deliverable / SOP &rarr;</a></div>' : '')
+              + '</div>';
+          }).join('')
         : '<p style="color:#94a3b8;font-size:14px;">Portfolio work samples available on request.</p>';
       const certHtml = certs.length
-        ? '<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:0.14em;color:#6ee7b7;margin:28px 0 12px;">Verified Credentials</h2>'
+        ? '<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:0.14em;color:#6ee7b7;margin:30px 0 12px;">Verified Credentials</h2>'
           + certs.map(c =>
             '<div style="background:#0f2922;border:1px solid #059669;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;break-inside:avoid;">'
             + '<div><div style="font-size:14px;font-weight:800;color:#fff;">' + escHtml(c.program) + '</div>'
@@ -26601,21 +26876,26 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
         : '';
       return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" />'
         + '<title>' + name + ' — ' + role + ' Portfolio</title>'
-        + '<style>body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Inter,system-ui,-apple-system,sans-serif;padding:32px 18px;}'
-        + '.wrap{max-width:860px;margin:0 auto;}@media print{body{background:#fff;color:#0f172a;padding:12px;}'
-        + 'div,h3,p,a{color:#0f172a !important;background:#fff !important;border-color:#cbd5e1 !important;}}</style></head>'
+        + '<style>body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Inter,system-ui,-apple-system,sans-serif;padding:34px 18px;}'
+        + '.wrap{max-width:920px;margin:0 auto;}#lb{display:none;position:fixed;inset:0;background:rgba(2,6,23,.92);z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:20px;}'
+        + '#lb.open{display:flex;}#lb img{max-width:95vw;max-height:82vh;border-radius:10px;border:1px solid #334155;}#lb p{color:#e2e8f0;font-size:13px;margin-top:10px;text-align:center;}'
+        + '@media print{body{background:#fff;color:#0f172a;padding:10px;}iframe,#lb{display:none !important;}'
+        + 'div,h3,p,a,figcaption{color:#0f172a !important;background:#fff !important;border-color:#cbd5e1 !important;}}</style></head>'
         + '<body><div class="wrap">'
         + '<div style="padding-bottom:22px;border-bottom:1px solid #334155;">'
-        + '<div style="font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#f59e0b;">Professional Work Portfolio</div>'
-        + '<h1 style="margin:6px 0 4px;font-size:32px;font-weight:800;color:#fff;">' + name + '</h1>'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#f59e0b;">Verified Evidence Portfolio</div>'
+        + '<h1 style="margin:6px 0 4px;font-size:34px;font-weight:800;color:#fff;">' + name + '</h1>'
         + '<div style="font-size:16px;font-weight:600;color:#94a3b8;">' + role + '</div>'
-        + '<p style="margin:14px 0 10px;font-size:14px;line-height:1.65;color:#cbd5e1;max-width:680px;">' + bio + '</p>'
+        + '<p style="margin:14px 0 10px;font-size:14px;line-height:1.65;color:#cbd5e1;max-width:720px;">' + bio + '</p>'
         + (contactHtml ? '<div style="font-size:13px;">' + contactHtml + '</div>' : '')
         + '</div>'
-        + '<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:0.14em;color:#a5b4fc;margin:26px 0 12px;">Selected Projects &amp; SOP Samples</h2>'
+        + '<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:0.14em;color:#a5b4fc;margin:26px 0 12px;">Proof Case Studies &amp; Work Samples</h2>'
         + projHtml + certHtml
-        + '<div style="margin-top:32px;padding-top:14px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;text-align:center;">Built with VA Academies Hub · Free 12-Track Virtual Assistant Training</div>'
-        + '</div></body></html>';
+        + '<div style="margin-top:34px;padding-top:14px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;text-align:center;">Built with VA Academies Hub · Free 12-Track Virtual Assistant Training · Click any screenshot to zoom</div>'
+        + '</div>'
+        + '<div id="lb" onclick="this.classList.remove(\'open\')"><img id="lbImg" src="" alt="" /><p id="lbCap"></p></div>'
+        + '<script>function openLb(src,cap){document.getElementById("lbImg").src=src;document.getElementById("lbCap").textContent=cap||"";document.getElementById("lb").classList.add("open");}<\/script>'
+        + '</body></html>';
     }
     function downloadPortfolioHtml() {
       savePfProfile();
