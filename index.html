@@ -225,6 +225,7 @@
       * { transition-duration: 0.01ms !important; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 </head>
 <body>
   <!-- Sticky Top Navigation Bar -->
@@ -266,6 +267,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
+      <button id="myCertsTopBtn" type="button" onclick="openCertWallet()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition cursor-pointer">🎓 <span>My Certs</span><span id="myCertsCountBadge" class="hidden px-1.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold leading-none">0</span></button>
       <a href="verify.html" class="hidden lg:inline-flex px-3 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">Verify Cert</a>
       <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-sm">☕ Support</a>
     </div>
@@ -23169,5 +23171,450 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       });
     });
   </script>
+
+<!-- ==================== MY CERTIFICATES WALLET & ID RESTORE ==================== -->
+<style>
+  #certWalletBackdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px);
+    z-index: 9990; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #certWalletBackdrop.open { display: flex; }
+  #certWalletModal {
+    width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+    background: #0f172a; color: #f1f5f9; border: 1px solid rgba(148,163,184,0.28);
+    border-radius: 22px; box-shadow: 0 28px 80px rgba(0,0,0,0.65); padding: 24px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  #certWalletModal .cw-card {
+    background: #162238; border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 16px; padding: 16px;
+  }
+  #certWalletModal .cw-stat {
+    background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 14px; padding: 12px 14px; text-align: center;
+  }
+  #certWalletModal input[type="text"] {
+    background: #0b1220; color: #f8fafc; border: 1px solid rgba(148,163,184,0.35);
+    border-radius: 12px; padding: 10px 14px; font-family: monospace; font-size: 13px;
+    outline: none;
+  }
+  #certWalletModal input[type="text"]:focus {
+    border-color: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,0.18);
+  }
+  #cwToast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #059669; color: #fff; font-weight: 700; font-size: 13px;
+    padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    z-index: 10050; display: none;
+  }
+</style>
+
+<div id="certWalletBackdrop" onclick="if(event.target===this) closeCertWallet()">
+  <div id="certWalletModal" role="dialog" aria-modal="true" aria-labelledby="certWalletTitle">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#34d399;margin-bottom:4px;">VA Academies Hub · Zero-Login Wallet</div>
+        <h2 id="certWalletTitle" style="margin:0;font-size:22px;font-weight:800;color:#f8fafc;">🎓 My Certificates &amp; Progress Backup</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">All certificates earned in this browser or restored by Credential ID—with one-click PDF, LinkedIn, and verification links.</p>
+      </div>
+      <button type="button" onclick="closeCertWallet()" aria-label="Close wallet"
+        style="width:34px;height:34px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:18px;cursor:pointer;flex-shrink:0;">&times;</button>
+    </div>
+
+    <!-- Live Summary Strip -->
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;">
+      <div class="cw-stat">
+        <div id="cwStatCerts" style="font-size:22px;font-weight:800;color:#34d399;">0</div>
+        <div style="font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px;">Saved Certificates</div>
+      </div>
+      <div class="cw-stat">
+        <div id="cwStatTracks" style="font-size:22px;font-weight:800;color:#fbbf24;">0 / 12</div>
+        <div style="font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px;">Exams Passed</div>
+      </div>
+      <div class="cw-stat">
+        <div id="cwStatLessons" style="font-size:22px;font-weight:800;color:#60a5fa;">0 / 384</div>
+        <div style="font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px;">Lessons Completed</div>
+      </div>
+    </div>
+
+    <!-- Restore by Credential ID -->
+    <div class="cw-card" style="margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:4px;">Restore a certificate from another device</div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">Paste any issued Credential ID to pull it directly from the live Google Sheets verification registry (no account or password needed).</div>
+      <form id="cwRestoreForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="cwRestoreInput" type="text" placeholder="e.g. REVA-ABCD-1234-WXYZ" required style="flex:1;min-width:220px;text-transform:uppercase;" />
+        <button id="cwRestoreBtn" type="submit" style="padding:10px 18px;border-radius:12px;background:#10b981;color:#052e16;border:none;font-size:13px;font-weight:800;cursor:pointer;">Restore ID</button>
+      </form>
+      <div id="cwRestoreMsg" style="margin-top:8px;font-size:12px;"></div>
+    </div>
+
+    <!-- Certificates List -->
+    <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#94a3b8;margin-bottom:10px;">Your Certificates</div>
+    <div id="cwCertList" style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px;"></div>
+
+    <!-- Cross-Device Full Progress Backup (.json) -->
+    <div class="cw-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="min-width:220px;flex:1;">
+        <div style="font-size:13px;font-weight:700;color:#f8fafc;">Back up or transfer all 12 tracks' progress</div>
+        <div style="font-size:12px;color:#94a3b8;">Export a small backup file containing your lessons, notes, quiz scores, and certificates—or import one on a new browser/device.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" onclick="cwExportBackup()" style="padding:8px 14px;border-radius:10px;background:#1e293b;border:1px solid #475569;color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">⬇ Export Backup</button>
+        <label style="padding:8px 14px;border-radius:10px;background:#1e293b;border:1px solid #475569;color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;">
+          ⬆ Import Backup
+          <input type="file" accept="application/json,.json" onchange="cwImportBackup(event)" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cwToast"></div>
+
+<script>
+(function() {
+  const CW_REGISTRY_URL = 'https://script.google.com/macros/s/AKfycbylbD5kcuryy0TiNESrTsMm-NR1Za3HxqFGIlEyOKRNSoPxMU1z54_m1dSM3Fst4WkFdQ/exec';
+  const CW_WALLET_KEY = 'va_hub_cert_wallet';
+  const CW_TRACKS = [
+    { key: 'buildops_academy_v1',   academy: 'BuildOps Academy',   program: 'Construction Administration Mastery',            legacy: true  },
+    { key: 'execdesk_academy_v1',   academy: 'ExecDesk Academy',   program: 'Executive Virtual Assistant Mastery',            legacy: true  },
+    { key: 'realtyops_academy_v1',  academy: 'RealtyOps Academy',  program: 'Real Estate Transaction Coordinator Mastery',    legacy: false },
+    { key: 'meddesk_academy_v1',    academy: 'MedDesk Academy',    program: 'Medical Virtual Assistant & HIPAA Mastery',      legacy: false },
+    { key: 'shopops_academy_v1',    academy: 'ShopOps Academy',    program: 'E-Commerce & Shopify Operations Mastery',        legacy: false },
+    { key: 'ledgerops_academy_v1',  academy: 'LedgerOps Academy',  program: 'Bookkeeping & QuickBooks/Xero Mastery',          legacy: false },
+    { key: 'contentops_academy_v1', academy: 'ContentOps Academy', program: 'Social Media & Content Operations Mastery',      legacy: false },
+    { key: 'lexdesk_academy_v1',    academy: 'LexDesk Academy',    program: 'Legal Virtual Assistant Mastery',                legacy: false },
+    { key: 'talentops_academy_v1',  academy: 'TalentOps Academy',  program: 'HR & Recruiting Coordinator Mastery',            legacy: false },
+    { key: 'growthops_academy_v1',  academy: 'GrowthOps Academy',  program: 'Marketing & CRM Automation Mastery',             legacy: false },
+    { key: 'va_hub_autoai_v1',      academy: 'AutoAI Academy',     program: 'AI & Workflow Automation VA Mastery',            legacy: false },
+    { key: 'va_hub_leadops_v1',     academy: 'LeadOps Academy',    program: 'Lead Generation & Outbound Sales VA Mastery',    legacy: false }
+  ];
+
+  function cwEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function cwToast(msg) {
+    const el = document.getElementById('cwToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(window._cwToastTimer);
+    window._cwToastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  }
+
+  function cwReadJson(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function cwGetRestored() {
+    const arr = cwReadJson(CW_WALLET_KEY);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function cwSaveRestored(arr) {
+    try { localStorage.setItem(CW_WALLET_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function cwCollectAll() {
+    const byId = new Map();
+    let passedTracks = 0;
+    let totalLessonsDone = 0;
+
+    for (const tr of CW_TRACKS) {
+      const st = cwReadJson(tr.key);
+      if (!st) continue;
+
+      if (Array.isArray(st.completedLessons)) {
+        totalLessonsDone += st.completedLessons.length;
+      } else if (st.completedLessons && typeof st.completedLessons === 'object') {
+        totalLessonsDone += Object.values(st.completedLessons).filter(Boolean).length;
+      }
+
+      if (st.finalExam && st.finalExam.passed) {
+        passedTracks++;
+        const score = Number(st.finalExam.score || 0);
+        const total = Number(st.finalExam.total || 20);
+        const pct = total > 0 ? Math.round((score / total) * 100) + '%' : '';
+        const certId = String(st.certId || '').trim().toUpperCase();
+        if (certId) {
+          byId.set(certId, {
+            certId,
+            name: String((tr.legacy ? st.learnerName : st.certName) || '').trim() || 'Name Not Yet Entered',
+            academy: tr.academy,
+            program: tr.program,
+            score,
+            total,
+            pct,
+            issuedAt: String((tr.legacy ? st.certIssuedAt : st.issuedAt) || '').trim(),
+            source: 'local'
+          });
+        }
+      }
+    }
+
+    for (const item of cwGetRestored()) {
+      const id = String(item.certId || '').trim().toUpperCase();
+      if (!id) continue;
+      if (!byId.has(id)) {
+        byId.set(id, Object.assign({}, item, { certId: id, source: 'restored' }));
+      }
+    }
+
+    return { certs: Array.from(byId.values()), passedTracks, totalLessonsDone };
+  }
+
+  function cwLinkedInUrl(c) {
+    const verifyUrl = `${CW_REGISTRY_URL}?id=${encodeURIComponent(c.certId)}`;
+    const now = new Date();
+    let year = now.getFullYear(), month = now.getMonth() + 1;
+    const parsed = Date.parse(c.issuedAt || '');
+    if (!isNaN(parsed)) {
+      const d = new Date(parsed);
+      year = d.getFullYear();
+      month = d.getMonth() + 1;
+    }
+    return `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(c.program || c.academy)}&organizationName=${encodeURIComponent('VA Academies Hub')}&issueYear=${year}&issueMonth=${month}&certUrl=${encodeURIComponent(verifyUrl)}&certId=${encodeURIComponent(c.certId)}`;
+  }
+
+  window.cwUpdateBadge = function() {
+    const { certs } = cwCollectAll();
+    const badge = document.getElementById('myCertsCountBadge');
+    if (!badge) return;
+    if (certs.length > 0) {
+      badge.textContent = String(certs.length);
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  };
+
+  window.cwCopyVerify = function(certId) {
+    const url = `${CW_REGISTRY_URL}?id=${encodeURIComponent(certId)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => cwToast('Verification link copied!')).catch(() => prompt('Copy verification link:', url));
+    } else {
+      prompt('Copy verification link:', url);
+    }
+  };
+
+  window.cwRemoveRestored = function(certId) {
+    const next = cwGetRestored().filter(x => String(x.certId || '').toUpperCase() !== String(certId || '').toUpperCase());
+    cwSaveRestored(next);
+    cwRenderWallet();
+    cwUpdateBadge();
+    cwToast('Removed from local wallet (registry untouched).');
+  };
+
+  window.cwPrintCert = function(certId) {
+    const { certs } = cwCollectAll();
+    const c = certs.find(x => x.certId === certId);
+    if (!c) return;
+    const verifyUrl = `${CW_REGISTRY_URL}?id=${encodeURIComponent(c.certId)}`;
+    let qrHtml = '';
+    try {
+      if (typeof qrcode !== 'undefined') {
+        const qr = qrcode(0, 'M');
+        qr.addData(verifyUrl);
+        qr.make();
+        qrHtml = qr.createSvgTag(3, 0);
+      }
+    } catch (e) {}
+
+    const win = window.open('', '_blank', 'width=980,height=720');
+    if (!win) { cwToast('Please allow pop-ups to print your certificate PDF.'); return; }
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${cwEsc(c.academy)} Certificate — ${cwEsc(c.certId)}</title>
+    <style>
+      body { margin:0; padding:32px; background:#f1f5f9; font-family:Georgia, serif; color:#0f172a; }
+      .cert { max-width:820px; margin:0 auto; background:#fffdf9; border:8px double #b45309; border-radius:16px; padding:48px 56px; text-align:center; box-shadow:0 16px 40px rgba(0,0,0,0.12); }
+      .eyebrow { font-family:system-ui,sans-serif; font-size:11px; letter-spacing:0.28em; font-weight:800; color:#b45309; text-transform:uppercase; }
+      .acad { font-family:system-ui,sans-serif; font-size:13px; letter-spacing:0.2em; font-weight:700; color:#475569; text-transform:uppercase; margin-top:4px; }
+      h1 { font-size:38px; margin:18px 0 8px; }
+      .name { font-size:30px; font-weight:700; border-bottom:1.5px solid #cbd5e1; display:inline-block; padding:6px 32px; margin:10px 0 18px; }
+      p { font-size:15px; line-height:1.65; color:#334155; max-width:600px; margin:0 auto 28px; }
+      .foot { display:flex; justify-content:space-between; align-items:center; gap:24px; border-top:1px solid #e2e8f0; padding-top:20px; font-family:system-ui,sans-serif; font-size:12px; color:#475569; text-align:left; }
+      .qr { padding:6px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; }
+      .bar { max-width:820px; margin:0 auto 16px; text-align:right; font-family:system-ui,sans-serif; }
+      .btn { padding:10px 20px; border-radius:10px; background:#0f172a; color:#fff; border:none; font-weight:700; cursor:pointer; }
+      @media print { body { background:#fff; padding:0; } .bar { display:none; } .cert { box-shadow:none; } }
+    </style></head><body>
+    <div class="bar"><button class="btn" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+    <div class="cert">
+      <div class="eyebrow">VA Academies Hub</div>
+      <div class="acad">${cwEsc(c.academy)}</div>
+      <h1>Certificate of Completion</h1>
+      <div style="font-style:italic;color:#64748b;font-size:14px;">This certifies that</div>
+      <div class="name">${cwEsc(c.name)}</div>
+      <p>has successfully completed all 8 modules, 32 operational SOP lessons, interactive practice simulations, and the 20-question Final Comprehensive Exam for <strong>${cwEsc(c.program)}</strong> with a verified score of <strong>${cwEsc(c.score)}/${cwEsc(c.total)} (${cwEsc(c.pct)})</strong>.</p>
+      <div class="foot">
+        <div>
+          <div style="margin-bottom:4px;"><strong>Credential ID:</strong> <span style="font-family:monospace;color:#0f172a;">${cwEsc(c.certId)}</span></div>
+          <div style="margin-bottom:4px;"><strong>Date Issued:</strong> ${cwEsc(c.issuedAt || 'Verified')}</div>
+          <div><strong>Verify Online:</strong> <span style="font-family:monospace;font-size:10px;">${cwEsc(verifyUrl)}</span></div>
+        </div>
+        ${qrHtml ? `<div class="qr">${qrHtml}</div>` : ''}
+      </div>
+    </div></body></html>`);
+    win.document.close();
+  };
+
+  window.cwRenderWallet = function() {
+    const { certs, passedTracks, totalLessonsDone } = cwCollectAll();
+    document.getElementById('cwStatCerts').textContent = String(certs.length);
+    document.getElementById('cwStatTracks').textContent = `${passedTracks} / 12`;
+    document.getElementById('cwStatLessons').textContent = `${totalLessonsDone} / 384`;
+
+    const list = document.getElementById('cwCertList');
+    if (!certs.length) {
+      list.innerHTML = `<div class="cw-card" style="text-align:center;color:#94a3b8;font-size:13px;padding:28px 18px;">
+        No certificates saved in this browser yet.<br>Pass any track's 20-question Final Exam (80%+) or paste an existing Credential ID above to restore it here.
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = certs.map(c => {
+      const liUrl = cwLinkedInUrl(c);
+      const badgeText = c.source === 'restored' ? 'Restored via Registry' : 'Earned in Browser';
+      const badgeColor = c.source === 'restored' ? 'color:#60a5fa;background:rgba(59,130,246,0.14);border-color:rgba(96,165,250,0.35);' : 'color:#34d399;background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.35);';
+      return `<div class="cw-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+              <span style="font-size:15px;font-weight:800;color:#f8fafc;">${cwEsc(c.academy)}</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid;${badgeColor}">${badgeText}</span>
+            </div>
+            <div style="font-size:12px;color:#cbd5e1;">${cwEsc(c.program)}</div>
+          </div>
+          <div style="text-align:right;font-size:12px;color:#94a3b8;">
+            <div style="font-family:monospace;color:#f8fafc;font-weight:700;">${cwEsc(c.certId)}</div>
+            <div>${cwEsc(c.score)}/${cwEsc(c.total)} (${cwEsc(c.pct)}) · ${cwEsc(c.issuedAt || 'Verified')}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">Recipient: <strong style="color:#f1f5f9;">${cwEsc(c.name)}</strong></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" onclick="cwPrintCert('${cwEsc(c.certId)}')" style="padding:7px 12px;border-radius:10px;background:#f8fafc;color:#0f172a;border:none;font-size:12px;font-weight:700;cursor:pointer;">🖨 Download PDF</button>
+          <button type="button" onclick="cwCopyVerify('${cwEsc(c.certId)}')" style="padding:7px 12px;border-radius:10px;background:#1e293b;border:1px solid #475569;color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;">🔗 Copy Verify Link</button>
+          <a href="${liUrl}" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;border-radius:10px;background:#0a66c2;color:#fff;text-decoration:none;font-size:12px;font-weight:700;">in Add to LinkedIn</a>
+          <a href="verify.html?id=${encodeURIComponent(c.certId)}" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.35);color:#34d399;text-decoration:none;font-size:12px;font-weight:700;">Verify Live ↗</a>
+          ${c.source === 'restored' ? `<button type="button" onclick="cwRemoveRestored('${cwEsc(c.certId)}')" style="margin-left:auto;padding:7px 10px;border-radius:10px;background:transparent;border:1px solid rgba(248,113,113,0.35);color:#fca5a5;font-size:11px;font-weight:700;cursor:pointer;">Remove</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  window.openCertWallet = function() {
+    cwRenderWallet();
+    cwUpdateBadge();
+    document.getElementById('certWalletBackdrop').classList.add('open');
+  };
+
+  window.closeCertWallet = function() {
+    document.getElementById('certWalletBackdrop').classList.remove('open');
+  };
+
+  window.cwExportBackup = function() {
+    const payload = { app: 'va_academies_hub', exportedAt: new Date().toISOString(), keys: {} };
+    for (const tr of CW_TRACKS) {
+      const v = localStorage.getItem(tr.key);
+      if (v) payload.keys[tr.key] = v;
+    }
+    const w = localStorage.getItem(CW_WALLET_KEY);
+    if (w) payload.keys[CW_WALLET_KEY] = w;
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'va-academies-hub-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    cwToast('Progress & certificates backup downloaded!');
+  };
+
+  window.cwImportBackup = function(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function() {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (!data || !data.keys || typeof data.keys !== 'object') throw new Error('Invalid backup format');
+        const allowed = new Set(CW_TRACKS.map(t => t.key).concat([CW_WALLET_KEY]));
+        let count = 0;
+        for (const [k, v] of Object.entries(data.keys)) {
+          if (allowed.has(k) && typeof v === 'string') {
+            localStorage.setItem(k, v);
+            count++;
+          }
+        }
+        cwRenderWallet();
+        cwUpdateBadge();
+        cwToast(`Restored ${count} track/wallet record(s)!`);
+      } catch (e) {
+        cwToast('Could not read backup file.');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    cwUpdateBadge();
+    setInterval(cwUpdateBadge, 4000);
+
+    const form = document.getElementById('cwRestoreForm');
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const input = document.getElementById('cwRestoreInput');
+        const msg = document.getElementById('cwRestoreMsg');
+        const btn = document.getElementById('cwRestoreBtn');
+        const id = String(input.value || '').trim().toUpperCase();
+        if (!id) return;
+        btn.disabled = true;
+        msg.innerHTML = '<span style="color:#94a3b8;">Checking live Google Sheets registry...</span>';
+        try {
+          const res = await fetch(`${CW_REGISTRY_URL}?id=${encodeURIComponent(id)}&format=json`);
+          const data = await res.json();
+          if (data && data.found && data.record) {
+            if (!data.verified) {
+              msg.innerHTML = `<span style="color:#fca5a5;">Credential <code>${cwEsc(id)}</code> is marked as revoked/inactive.</span>`;
+            } else {
+              const r = data.record;
+              const arr = cwGetRestored().filter(x => String(x.certId || '').toUpperCase() !== String(r.certId || '').toUpperCase());
+              arr.unshift({
+                certId: String(r.certId),
+                name: String(r.name || ''),
+                academy: String(r.academy || ''),
+                program: String(r.program || ''),
+                score: Number(r.score || 0),
+                total: Number(r.total || 20),
+                pct: String(r.pct || ''),
+                issuedAt: String(r.issuedAt || '')
+              });
+              cwSaveRestored(arr);
+              input.value = '';
+              msg.innerHTML = `<span style="color:#34d399;">✓ Restored ${cwEsc(r.academy)} certificate for <strong>${cwEsc(r.name)}</strong>!</span>`;
+              cwRenderWallet();
+              cwUpdateBadge();
+            }
+          } else {
+            msg.innerHTML = `<span style="color:#fbbf24;">No matching record found for <code>${cwEsc(id)}</code>. Check the ID spelling and try again.</span>`;
+          }
+        } catch (err) {
+          msg.innerHTML = '<span style="color:#fca5a5;">Could not reach the registry right now. Please check your internet connection and try again.</span>';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+  });
+})();
+</script>
+<!-- ==================== /MY CERTIFICATES WALLET ==================== -->
+
 </body>
 </html>
