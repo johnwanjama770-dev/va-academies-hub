@@ -432,6 +432,22 @@
           <div class="rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2.5"><div class="text-xl font-black text-amber-400">100%</div><div class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Free Forever</div></div>
         </div>
 
+        <!-- Global SOP Search & Track Matcher -->
+        <div class="max-w-3xl mx-auto mb-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <input id="globalSearchInput" type="search" oninput="applyFilters()" placeholder="Search tracks, tools, or SOPs (e.g. HIPAA, Shopify, Zapier, lien waiver)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-900/90 border border-slate-700/90 text-slate-100 placeholder-slate-400 text-xs sm:text-sm outline-none focus:border-amber-400 transition" />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔎</span>
+          </div>
+          <button id="findTrackBtn" type="button" onclick="openMatcherModal()"
+            class="px-4 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-extrabold shrink-0 transition cursor-pointer">
+            🧭 Find My Track
+          </button>
+        </div>
+        <div id="noSearchResults" class="hidden max-w-xl mx-auto mb-5 p-4 rounded-2xl bg-slate-900/80 border border-slate-700 text-center text-xs text-slate-300">
+          No matching tracks found. <button type="button" onclick="document.getElementById('globalSearchInput').value=''; applyFilters();" class="text-amber-300 font-bold underline cursor-pointer">Clear search</button> or try <button type="button" onclick="openMatcherModal()" class="text-emerald-300 font-bold underline cursor-pointer">Find My Track</button>.
+        </div>
+
         <!-- Category Filters -->
         <div id="filterBar" class="flex flex-wrap items-center justify-center gap-2">
           <button type="button" data-filter="all" class="filter-pill active">All 12 Tracks</button>
@@ -445,7 +461,7 @@
       <!-- Structured Equal-Height Grid -->
       <section id="trackGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
         
-        <article data-cat="ops" class="track-card group" style="--card-accent:#f59e0b; --card-soft:rgba(245,158,11,0.14); --card-border:rgba(245,158,11,0.42); --stagger:0;">
+        <article data-cat="ops" data-track-id="construction" class="track-card group" style="--card-accent:#f59e0b; --card-soft:rgba(245,158,11,0.14); --card-border:rgba(245,158,11,0.42); --stagger:0;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -469,14 +485,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Document control, RFIs, submittals, ACORD 25 COIs, W-9/1099 rules, lien waivers, and pay apps.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">RFIs</span><span class="skill-chip">Submittals</span><span class="skill-chip">ACORD 25</span><span class="skill-chip">G702/G703</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">RFIs</span><span class="skill-chip">Submittals</span><span class="skill-chip">ACORD 25</span><span class="skill-chip">G702/G703</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="construction">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('construction')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('construction', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('construction')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="construction">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="construction" onclick="openTrack('construction')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="ops" class="track-card group" style="--card-accent:#10b981; --card-soft:rgba(16,185,129,0.14); --card-border:rgba(16,185,129,0.42); --stagger:1;">
+        <article data-cat="ops" data-track-id="executive" class="track-card group" style="--card-accent:#10b981; --card-soft:rgba(16,185,129,0.14); --card-border:rgba(16,185,129,0.42); --stagger:1;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -500,14 +531,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">BLUF executive writing, global time-zone scheduling, travel dossiers, board prep, and SOP hygiene.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Inbox Zero</span><span class="skill-chip">Calendars</span><span class="skill-chip">Travel</span><span class="skill-chip">SOPs</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">Inbox Zero</span><span class="skill-chip">Calendars</span><span class="skill-chip">Travel</span><span class="skill-chip">SOPs</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="executive">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('executive')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('executive', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('executive')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="executive">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="executive" onclick="openTrack('executive')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="compliance" class="track-card group" style="--card-accent:#3b82f6; --card-soft:rgba(59,130,246,0.14); --card-border:rgba(59,130,246,0.42); --stagger:2;">
+        <article data-cat="compliance" data-track-id="realestate" class="track-card group" style="--card-accent:#3b82f6; --card-soft:rgba(59,130,246,0.14); --card-border:rgba(59,130,246,0.42); --stagger:2;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -531,14 +577,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">MLS listings, contract-to-close timelines, CFPB/EPA disclosures, escrow coordination, and CRM follow-up.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">MLS</span><span class="skill-chip">Escrow</span><span class="skill-chip">Disclosures</span><span class="skill-chip">TRID</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">MLS</span><span class="skill-chip">Escrow</span><span class="skill-chip">Disclosures</span><span class="skill-chip">TRID</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="realestate">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('realestate')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('realestate', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('realestate')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="realestate">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="realestate" onclick="openTrack('realestate')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="compliance" class="track-card group" style="--card-accent:#14b8a6; --card-soft:rgba(20,184,166,0.14); --card-border:rgba(20,184,166,0.42); --stagger:3;">
+        <article data-cat="compliance" data-track-id="medical" class="track-card group" style="--card-accent:#14b8a6; --card-soft:rgba(20,184,166,0.14); --card-border:rgba(20,184,166,0.42); --stagger:3;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -562,14 +623,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">HIPAA privacy basics, patient intake, insurance eligibility checks, prior authorizations, and EHR scheduling.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">HIPAA</span><span class="skill-chip">EHR/EMR</span><span class="skill-chip">Prior Auth</span><span class="skill-chip">ICD-10</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">HIPAA</span><span class="skill-chip">EHR/EMR</span><span class="skill-chip">Prior Auth</span><span class="skill-chip">ICD-10</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="medical">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('medical')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('medical', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('medical')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="medical">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="medical" onclick="openTrack('medical')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="growth" class="track-card group" style="--card-accent:#ec4899; --card-soft:rgba(236,72,153,0.14); --card-border:rgba(236,72,153,0.42); --stagger:4;">
+        <article data-cat="growth" data-track-id="ecommerce" class="track-card group" style="--card-accent:#ec4899; --card-soft:rgba(236,72,153,0.14); --card-border:rgba(236,72,153,0.42); --stagger:4;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -593,14 +669,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Product listings, SEO metadata, order fulfillment, returns/refunds, chargebacks, and Klaviyo flows.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Shopify</span><span class="skill-chip">SEO</span><span class="skill-chip">Klaviyo</span><span class="skill-chip">CS Ops</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">Shopify</span><span class="skill-chip">SEO</span><span class="skill-chip">Klaviyo</span><span class="skill-chip">CS Ops</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="ecommerce">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('ecommerce')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('ecommerce', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('ecommerce')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="ecommerce">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="ecommerce" onclick="openTrack('ecommerce')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="ops" class="track-card group" style="--card-accent:#84cc16; --card-soft:rgba(132,204,22,0.14); --card-border:rgba(132,204,22,0.42); --stagger:5;">
+        <article data-cat="ops" data-track-id="bookkeeping" class="track-card group" style="--card-accent:#84cc16; --card-soft:rgba(132,204,22,0.14); --card-border:rgba(132,204,22,0.42); --stagger:5;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -624,14 +715,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Bank reconciliation, chart of accounts, AP/AR workflows, expense coding, and W-9/1099 readiness.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">QuickBooks</span><span class="skill-chip">Xero</span><span class="skill-chip">AR/AP</span><span class="skill-chip">W-9/1099</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">QuickBooks</span><span class="skill-chip">Xero</span><span class="skill-chip">AR/AP</span><span class="skill-chip">W-9/1099</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="bookkeeping">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('bookkeeping')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('bookkeeping', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('bookkeeping')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="bookkeeping">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="bookkeeping" onclick="openTrack('bookkeeping')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="growth" class="track-card group" style="--card-accent:#f97316; --card-soft:rgba(249,115,22,0.14); --card-border:rgba(249,115,22,0.42); --stagger:6;">
+        <article data-cat="growth" data-track-id="socialmedia" class="track-card group" style="--card-accent:#f97316; --card-soft:rgba(249,115,22,0.14); --card-border:rgba(249,115,22,0.42); --stagger:6;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -655,14 +761,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Content calendars, Canva production, caption workflows, community engagement, and monthly reporting.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Canva</span><span class="skill-chip">Calendars</span><span class="skill-chip">Analytics</span><span class="skill-chip">Meta</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">Canva</span><span class="skill-chip">Calendars</span><span class="skill-chip">Analytics</span><span class="skill-chip">Meta</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="socialmedia">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('socialmedia')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('socialmedia', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('socialmedia')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="socialmedia">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="socialmedia" onclick="openTrack('socialmedia')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="compliance" class="track-card group" style="--card-accent:#a78bfa; --card-soft:rgba(167,139,250,0.14); --card-border:rgba(167,139,250,0.42); --stagger:7;">
+        <article data-cat="compliance" data-track-id="legal" class="track-card group" style="--card-accent:#a78bfa; --card-soft:rgba(167,139,250,0.14); --card-border:rgba(167,139,250,0.42); --stagger:7;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -686,14 +807,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Client intake, conflict checks, court docketing, e-filing prep, confidentiality, and trust accounting basics.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Intake</span><span class="skill-chip">Docketing</span><span class="skill-chip">IOLTA</span><span class="skill-chip">Privilege</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">Intake</span><span class="skill-chip">Docketing</span><span class="skill-chip">IOLTA</span><span class="skill-chip">Privilege</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="legal">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('legal')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('legal', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('legal')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="legal">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="legal" onclick="openTrack('legal')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="ops" class="track-card group" style="--card-accent:#8b5cf6; --card-soft:rgba(139,92,246,0.14); --card-border:rgba(139,92,246,0.42); --stagger:8;">
+        <article data-cat="ops" data-track-id="hr" class="track-card group" style="--card-accent:#8b5cf6; --card-soft:rgba(139,92,246,0.14); --card-border:rgba(139,92,246,0.42); --stagger:8;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -717,14 +853,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Boolean sourcing, ATS pipelines, scorecards, interview scheduling, onboarding, PTO, and offboarding.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Boolean</span><span class="skill-chip">ATS</span><span class="skill-chip">EEOC/FLSA</span><span class="skill-chip">Onboarding</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">Boolean</span><span class="skill-chip">ATS</span><span class="skill-chip">EEOC/FLSA</span><span class="skill-chip">Onboarding</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="hr">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('hr')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('hr', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('hr')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="hr">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="hr" onclick="openTrack('hr')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="growth" class="track-card group" style="--card-accent:#06b6d4; --card-soft:rgba(6,182,212,0.14); --card-border:rgba(6,182,212,0.42); --stagger:9;">
+        <article data-cat="growth" data-track-id="marketing" class="track-card group" style="--card-accent:#06b6d4; --card-soft:rgba(6,182,212,0.14); --card-border:rgba(6,182,212,0.42); --stagger:9;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -748,14 +899,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">CRM pipelines, landing-page QA, email nurture sequences, podcast workflows, and campaign tracking.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">HubSpot</span><span class="skill-chip">GoHighLevel</span><span class="skill-chip">Funnels</span><span class="skill-chip">Webinars</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">HubSpot</span><span class="skill-chip">GoHighLevel</span><span class="skill-chip">Funnels</span><span class="skill-chip">Webinars</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="marketing">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('marketing')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('marketing', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('marketing')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="marketing">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="marketing" onclick="openTrack('marketing')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="ai_sales" class="track-card group" style="--card-accent:#22d3ee; --card-soft:rgba(34,211,238,0.14); --card-border:rgba(34,211,238,0.48); --stagger:10;">
+        <article data-cat="ai_sales" data-track-id="ai_automation" class="track-card group" style="--card-accent:#22d3ee; --card-soft:rgba(34,211,238,0.14); --card-border:rgba(34,211,238,0.48); --stagger:10;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -779,14 +945,29 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">Structured prompting, Zapier/Make flows, webhooks, error handling, AI-ready SOPs, MCP connectors, and QA.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">Prompting</span><span class="skill-chip">Zapier</span><span class="skill-chip">Make</span><span class="skill-chip">Webhooks</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">Prompting</span><span class="skill-chip">Zapier</span><span class="skill-chip">Make</span><span class="skill-chip">Webhooks</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="ai_automation">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('ai_automation')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('ai_automation', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('ai_automation')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="ai_automation">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="ai_automation" onclick="openTrack('ai_automation')" class="launch-btn">Start Track →</button>
           </div>
         </article>
-        <article data-cat="ai_sales" class="track-card group" style="--card-accent:#fb7185; --card-soft:rgba(251,113,133,0.14); --card-border:rgba(251,113,133,0.48); --stagger:11;">
+        <article data-cat="ai_sales" data-track-id="lead_gen" class="track-card group" style="--card-accent:#fb7185; --card-soft:rgba(251,113,133,0.14); --card-border:rgba(251,113,133,0.48); --stagger:11;">
           <div class="card-topbar"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="flex items-center gap-2 flex-wrap">
@@ -810,11 +991,26 @@
 
           <p class="text-xs text-slate-300 leading-relaxed mb-3 flex-1">ICP research, list verification under 2% bounce, cold emails, LinkedIn selling, CAN-SPAM, and appointment setting.</p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4"><span class="skill-chip">ICP</span><span class="skill-chip">Cold Email</span><span class="skill-chip">LinkedIn</span><span class="skill-chip">CAN-SPAM</span></div>
+          <div class="flex flex-wrap gap-1.5 mb-3"><span class="skill-chip">ICP</span><span class="skill-chip">Cold Email</span><span class="skill-chip">LinkedIn</span><span class="skill-chip">CAN-SPAM</span></div>
+
+          <div class="card-progress mb-3" data-progress-for="lead_gen">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1">
+              <span class="prog-label">0/8 modules</span>
+              <span class="prog-pct">0%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="prog-bar h-full rounded-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3 text-[11px]">
+            <button type="button" onclick="openPrepModal('lead_gen')" class="text-slate-300 hover:text-amber-300 font-semibold transition cursor-pointer">💼 Interview &amp; Task</button>
+            <button type="button" onclick="copyTrackLink('lead_gen', this)" class="text-slate-400 hover:text-white font-semibold transition cursor-pointer">🔗 Share</button>
+          </div>
 
           <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2 mt-auto">
-            <span class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">✓ QR Cert · Free</span>
-            <button type="button" onclick="openTrack('lead_gen')" class="launch-btn">Start Track →</button>
+            <span class="card-cert-badge text-[11px] font-semibold text-emerald-400 flex items-center gap-1" data-cert-for="lead_gen">✓ QR Cert · Free</span>
+            <button type="button" data-launch-for="lead_gen" onclick="openTrack('lead_gen')" class="launch-btn">Start Track →</button>
           </div>
         </article>
       </section>
@@ -826,6 +1022,8 @@
           <button type="button" onclick="openPortfolioBuilder()" class="hover:text-indigo-300 cursor-pointer">Portfolio Builder</button>
           <button type="button" onclick="openMyCerts()" class="hover:text-emerald-300 cursor-pointer">My Certificates &amp; Retrieval</button>
           <a href="verify.html" class="hover:text-emerald-300">Public Certificate Verification</a>
+          <button type="button" onclick="openMyCerts()" class="hover:text-amber-300 cursor-pointer">Backup / Restore Progress</button>
+          <button type="button" onclick="openFeedbackModal()" class="hover:text-rose-300 cursor-pointer">Report Broken Link / Feedback</button>
           <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Support on BuyMeSoda</a>
         </div>
         <p class="max-w-2xl mx-auto text-[11px] text-slate-500">
@@ -869,6 +1067,20 @@
           <span id="localCertCount" class="text-[11px] font-bold text-slate-400"></span>
         </div>
         <div id="localCertList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Export / Import Progress Backup (.json) -->
+      <div class="mt-6 pt-5 border-t border-slate-800">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Backup / Restore All Progress (.json)</h3>
+        <p class="text-[11px] text-slate-400 mb-3">Save lessons, quiz scores, notes, and certificates across all 12 tracks so you can switch from phone to laptop without losing progress.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportProgressBackup()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold cursor-pointer">⬇ Export Progress (.json)</button>
+          <label class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+            ⬆ Restore Backup (.json)
+            <input id="importBackupInput" type="file" accept=".json,application/json" onchange="importProgressBackup(event)" class="hidden" />
+          </label>
+        </div>
+        <div id="backupStatusMsg" class="mt-2 text-xs"></div>
       </div>
     </div>
   </div>
@@ -1014,6 +1226,101 @@
           <button type="button" onclick="copyPortfolioSummary(this)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-950 text-xs font-extrabold cursor-pointer transition">📋 Copy Summary for CV/Upwork</button>
           <button type="button" onclick="previewPrintPortfolio()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold cursor-pointer transition">🖨 Preview / Save PDF</button>
           <button type="button" onclick="downloadPortfolioHtml()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-500 hover:opacity-95 text-white text-xs font-extrabold cursor-pointer transition shadow">⬇ Download Shareable HTML</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3-Question Find My Track Matcher Modal -->
+  <div id="matcherModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="matcherTitle">
+    <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-6 text-slate-100">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-emerald-400">Quick Track Matcher</div>
+          <h2 id="matcherTitle" class="text-xl font-extrabold text-white mt-0.5">Find My Track (3 Questions)</h2>
+        </div>
+        <button type="button" onclick="closeMatcherModal()" aria-label="Close" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="matcherForm" onsubmit="runTrackMatcher(event)" class="mt-4 space-y-4 text-xs sm:text-sm">
+        <div>
+          <div class="font-bold text-slate-200 mb-2">1. Which daily work style fits you best?</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_style" value="client" checked /> Client-facing</label>
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_style" value="ops" /> Back-office ops</label>
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_style" value="compliance" /> Compliance &amp; detail</label>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-slate-200 mb-2">2. How comfortable are you with tech tools?</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_tech" value="basic" checked /> Everyday apps</label>
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_tech" value="systems" /> Spreadsheets &amp; CRMs</label>
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_tech" value="auto" /> Automation &amp; AI</label>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-slate-200 mb-2">3. Which industry excites you most?</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_ind" value="admin" checked /> Business &amp; Admin</label>
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_ind" value="regulated" /> Health, Legal &amp; RE</label>
+            <label class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2 cursor-pointer"><input type="radio" name="q_ind" value="growth" /> E-Com, Mktg &amp; Sales</label>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold cursor-pointer transition">Show My Top 2 Tracks →</button>
+      </form>
+      <div id="matcherResults" class="mt-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Interview Prep & Mock Client Task Modal -->
+  <div id="prepModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="prepTitle">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-6 text-slate-100">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-400">Job-Ready Portfolio Pack</div>
+          <h2 id="prepTitle" class="text-xl font-extrabold text-white mt-0.5">Interview Prep &amp; Mock Task</h2>
+        </div>
+        <button type="button" onclick="closePrepModal()" aria-label="Close" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="prepBody" class="mt-4 space-y-4 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Report Broken Link / Feedback Modal -->
+  <div id="feedbackModal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-2xl bg-[#111c30] border border-slate-700/80 shadow-2xl p-6 text-slate-100">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-rose-400">Help Keep Every Resource Live</div>
+          <h2 id="feedbackTitle" class="text-xl font-extrabold text-white mt-0.5">Report Broken Link / Feedback</h2>
+        </div>
+        <button type="button" onclick="closeFeedbackModal()" aria-label="Close" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label for="fbType" class="block font-bold text-slate-300 mb-1">Type</label>
+          <select id="fbType" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+            <option>Broken Resource Link</option>
+            <option>Quiz / Content Issue</option>
+            <option>Suggest New SOP or Track</option>
+          </select>
+        </div>
+        <div>
+          <label for="fbTrack" class="block font-bold text-slate-300 mb-1">Track</label>
+          <select id="fbTrack" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+            <option>BuildOps Academy</option><option>ExecDesk Academy</option><option>RealtyOps Academy</option><option>MedDesk Academy</option>
+            <option>ShopOps Academy</option><option>LedgerOps Academy</option><option>ContentOps Academy</option><option>LexDesk Academy</option>
+            <option>TalentOps Academy</option><option>GrowthOps Academy</option><option>AutoAI Academy</option><option>LeadOps Academy</option>
+          </select>
+        </div>
+        <div>
+          <label for="fbDetails" class="block font-bold text-slate-300 mb-1">Details or URL</label>
+          <textarea id="fbDetails" rows="3" placeholder="Paste the broken URL, module number, or SOP suggestion..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:border-amber-400"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="submitFeedbackIssue()" class="flex-1 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold cursor-pointer">Open Pre-Filled GitHub Issue →</button>
+          <button type="button" onclick="copyFeedbackReport(this)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold cursor-pointer">Copy Report</button>
         </div>
       </div>
     </div>
@@ -26309,20 +26616,26 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
 
     const CERT_REGISTRY_URL = "https://script.google.com/macros/s/AKfycbylbD5kcuryy0TiNESrTsMm-NR1Za3HxqFGIlEyOKRNSoPxMU1z54_m1dSM3Fst4WkFdQ/exec";
     const TRACK_STORAGE_MAP = [
-      { id: 'buildops',   key: 'buildops_academy_v1',   name: 'BuildOps Academy',   program: 'Construction Administration Mastery' },
-      { id: 'execdesk',   key: 'execdesk_academy_v1',   name: 'ExecDesk Academy',   program: 'Executive Virtual Assistant Mastery' },
-      { id: 'realtyops',  key: 'realtyops_academy_v1',  name: 'RealtyOps Academy',  program: 'Real Estate Transaction Coordinator Mastery' },
-      { id: 'meddesk',    key: 'meddesk_academy_v1',    name: 'MedDesk Academy',    program: 'Medical Virtual Assistant & HIPAA Mastery' },
-      { id: 'shopops',    key: 'shopops_academy_v1',    name: 'ShopOps Academy',    program: 'E-Commerce & Shopify Operations Mastery' },
-      { id: 'ledgerops',  key: 'ledgerops_academy_v1',  name: 'LedgerOps Academy',  program: 'Bookkeeping & QuickBooks/Xero Mastery' },
-      { id: 'contentops', key: 'contentops_academy_v1', name: 'ContentOps Academy', program: 'Social Media & Content Operations Mastery' },
-      { id: 'lexdesk',    key: 'lexdesk_academy_v1',    name: 'LexDesk Academy',    program: 'Legal Virtual Assistant Mastery' },
-      { id: 'talentops',  key: 'talentops_academy_v1',  name: 'TalentOps Academy',  program: 'HR & Recruiting Coordinator Mastery' },
-      { id: 'growthops',  key: 'growthops_academy_v1',  name: 'GrowthOps Academy',  program: 'Marketing & CRM Automation Mastery' },
-      { id: 'autoai',     key: 'va_hub_autoai_v1',      name: 'AutoAI Academy',     program: 'AI & Workflow Automation VA Mastery' },
-      { id: 'leadops',    key: 'va_hub_leadops_v1',     name: 'LeadOps Academy',    program: 'Lead Generation & Outbound Sales VA Mastery' }
+      { id: 'buildops',   tplId: 'construction',  key: 'buildops_academy_v1',   name: 'BuildOps Academy',   program: 'Construction Administration Mastery' },
+      { id: 'execdesk',   tplId: 'executive',     key: 'execdesk_academy_v1',   name: 'ExecDesk Academy',   program: 'Executive Virtual Assistant Mastery' },
+      { id: 'realtyops',  tplId: 'realestate',    key: 'realtyops_academy_v1',  name: 'RealtyOps Academy',  program: 'Real Estate Transaction Coordinator Mastery' },
+      { id: 'meddesk',    tplId: 'medical',       key: 'meddesk_academy_v1',    name: 'MedDesk Academy',    program: 'Medical Virtual Assistant & HIPAA Mastery' },
+      { id: 'shopops',    tplId: 'ecommerce',     key: 'shopops_academy_v1',    name: 'ShopOps Academy',    program: 'E-Commerce & Shopify Operations Mastery' },
+      { id: 'ledgerops',  tplId: 'bookkeeping',   key: 'ledgerops_academy_v1',  name: 'LedgerOps Academy',  program: 'Bookkeeping & QuickBooks/Xero Mastery' },
+      { id: 'contentops', tplId: 'socialmedia',   key: 'contentops_academy_v1', name: 'ContentOps Academy', program: 'Social Media & Content Operations Mastery' },
+      { id: 'lexdesk',    tplId: 'legal',         key: 'lexdesk_academy_v1',    name: 'LexDesk Academy',    program: 'Legal Virtual Assistant Mastery' },
+      { id: 'talentops',  tplId: 'hr',            key: 'talentops_academy_v1',  name: 'TalentOps Academy',  program: 'HR & Recruiting Coordinator Mastery' },
+      { id: 'growthops',  tplId: 'marketing',     key: 'growthops_academy_v1',  name: 'GrowthOps Academy',  program: 'Marketing & CRM Automation Mastery' },
+      { id: 'autoai',     tplId: 'ai_automation', key: 'va_hub_autoai_v1',      name: 'AutoAI Academy',     program: 'AI & Workflow Automation VA Mastery' },
+      { id: 'leadops',    tplId: 'lead_gen',      key: 'va_hub_leadops_v1',     name: 'LeadOps Academy',    program: 'Lead Generation & Outbound Sales VA Mastery' }
     ];
 
+    const HASH_TO_ID = {};
+    TRACK_STORAGE_MAP.forEach(t => {
+      const tid = t.tplId || t.id;
+      HASH_TO_ID[t.id] = tid;
+      HASH_TO_ID[tid] = tid;
+    });
     function escHtml(s) {
       return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
@@ -26400,7 +26713,7 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
           if (s && s.finalExam && s.finalExam.passed && s.certId) {
             const pct = s.finalExam.total ? Math.round((s.finalExam.score / s.finalExam.total) * 100) : 0;
             found.push({
-              trackId: t.id, academy: t.name, program: t.program,
+              trackId: t.tplId || t.id, academy: t.name, program: t.program,
               certId: s.certId,
               name: (s.certName || s.learnerName || 'Name Not Yet Entered').trim(),
               score: s.finalExam.score, total: s.finalExam.total, pct: pct,
@@ -26468,8 +26781,365 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
         box.innerHTML = '<div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-400/40 text-xs text-rose-200">Could not reach the registry right now. Try opening <a href="verify.html" class="underline font-bold">verify.html</a> directly.</div>';
       }
     }
-    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMyCerts(); });
-    document.addEventListener('click', ev => { const m = document.getElementById('myCertsModal'); if (m && ev.target === m) closeMyCerts(); });
+
+    const SEARCH_KEYWORDS = {
+      construction:  'construction rfi submittal coi acord 25 w9 1099 lien waiver procore closeout bid invoice change order',
+      executive:     'executive assistant ea calendar inbox zero bluf travel itinerary board deck expenses time zone sop delegation',
+      realestate:    'real estate transaction coordinator tc mls listing closing disclosure escrow fair housing lead paint contingency crm',
+      medical:       'medical healthcare hipaa phi ehr emr scheduling patient intake insurance eligibility copay prior auth icd-10 cms',
+      ecommerce:     'ecommerce shopify store order fulfillment returns chargeback seo klaviyo email dropshipping customer support sku',
+      bookkeeping:   'bookkeeping accounting quickbooks xero bank reconciliation ap ar 1099 w9 w8ben chart of accounts payroll profit loss',
+      socialmedia:   'social media content calendar canva meta blueprint reel tiktok copywriting engagement analytics scheduling brand voice',
+      legal:         'legal paralegal law firm clio iolta trust billing timekeeping privilege discovery e-filing court glossary intake',
+      hr:            'hr human resources recruiting onboarding eeoc flsa ats interviewing offer letter w9 compliance employee handbook',
+      marketing:     'marketing crm hubspot mailchimp klaviyo funnel landing page zapier automation seo google analytics campaign attribution',
+      ai_automation: 'ai automation chatgpt claude prompt engineering zapier make n8n airtable sop workflow no-code agents',
+      lead_gen:      'lead generation outbound sales prospecting apollo linkedin sales navigator cold email deliverability crm pipeline bdr sdr'
+    };
+
+    const PREP_PACK = {
+      construction: {
+        qs: [
+          'What is the difference between a conditional and unconditional lien waiver, and when do you collect each?',
+          'A subcontractor submits an ACORD 25 COI whose General Liability policy expires in 10 days. What are your next steps?',
+          'How do you track RFIs and submittals so nothing delays the critical path?',
+          'Walk me through your monthly W-9 and 1099 compliance check before releasing vendor payments.',
+          'How would you log and escalate a change order request from the field superintendent?'
+        ],
+        task: 'Mock COI & RFI Audit: Given 3 sample subcontractor folders (one expired COI, one missing Additional Insured wording, one unanswered RFI older than 7 days), produce a 1-page Red/Amber/Green Compliance Tracker plus a polite chase email ready to send to the vendor.'
+      },
+      executive: {
+        qs: [
+          'Your executive has 80 unread emails and two overlapping board meetings across time zones. How do you triage the morning?',
+          'Show how you write a BLUF (Bottom Line Up Front) summary for a 4-page vendor proposal.',
+          'How do you handle a last-minute flight cancellation during a multi-city client trip?',
+          'What rules do you set up in a shared calendar to protect deep-work blocks?',
+          'How do you maintain confidentiality when managing payroll, hiring, or investor threads?'
+        ],
+        task: 'Inbox Triage & Weekly Brief: Sort 12 mixed mock emails into Urgent / Action Today / Waiting / Archive, draft 3 concise BLUF replies, and prepare a 5-bullet Friday Executive Look-Ahead agenda for next week.'
+      },
+      realestate: {
+        qs: [
+          'Walk me through the key milestones from executed purchase agreement to closing day.',
+          'What disclosures are federally required on a home built before 1978?',
+          'How do you ensure a listing description complies with the Fair Housing Act?',
+          'What do you do when an appraisal comes in below the contract price?',
+          'How do you keep buyer, seller, lender, and title aligned without dropping deadlines?'
+        ],
+        task: 'Contract-to-Close Timeline: Build a 30-day escrow tracker spreadsheet showing inspection, financing, appraisal, disclosure, and final walkthrough deadlines with automated status tags and 3 draft milestone update emails.'
+      },
+      medical: {
+        qs: [
+          'What is the HIPAA Minimum Necessary Rule when calling a patient or insurer?',
+          'A patient asks for appointment details via an unencrypted personal SMS. How do you respond?',
+          'Walk through verifying insurance eligibility and flagging a prior authorization requirement.',
+          'How do you handle a patient who is frustrated about a copay balance before check-in?',
+          'Why is accurate ICD-10 / CPT documentation critical before submitting claims?'
+        ],
+        task: 'HIPAA-Safe Intake SOP: Write a 1-page New Patient Verification Checklist covering identity verification, insurance eligibility confirmation, prior-auth flags, and a scripted voicemail that discloses zero PHI.'
+      },
+      ecommerce: {
+        qs: [
+          'How do you respond to a "Where is my order?" (WISMO) ticket when tracking has stalled for 5 days?',
+          'What evidence do you assemble to win a credit card chargeback?',
+          'How do you spot a high-risk/fraudulent Shopify order before fulfillment?',
+          'What key elements improve SEO on a Shopify product page?',
+          'How do you coordinate a defective item return without losing the customer?'
+        ],
+        task: 'Store Operations Pack: Audit 3 mock Shopify support tickets (late shipment, damaged item, refund request), write 3 brand-friendly reply macros, and draft a concise Chargeback Evidence Summary checklist.'
+      },
+      bookkeeping: {
+        qs: [
+          'Walk through your monthly bank reconciliation process and how you resolve a variance.',
+          'What is the difference between Accounts Payable and Accounts Receivable aging reports?',
+          'When do you collect Form W-9 vs. Form W-8BEN from a contractor?',
+          'How do you categorize an owner draw versus a payroll expense?',
+          'Which checks do you run before sending a client their monthly Profit & Loss summary?'
+        ],
+        task: 'Monthly Reconciliation Packet: Reconcile a mock 10-line bank statement against a ledger (flagging 2 duplicate charges and 1 uncategorized deposit), then write a 4-bullet owner-ready monthly summary.'
+      },
+      socialmedia: {
+        qs: [
+          'How do you turn one 20-minute YouTube video or blog post into a full week of social content?',
+          'Which metrics matter most for brand awareness versus lead generation?',
+          'How do you stay consistent with a client brand voice across LinkedIn, Instagram, and X?',
+          'What is your approval workflow so posts never go live with typos or wrong links?',
+          'How do you respond to a critical or angry public comment?'
+        ],
+        task: '7-Day Content Calendar: Create a 1-week cross-platform content plan (hook, format, caption angle, CTA, and visual brief in Canva) for a fictional coaching business plus 2 community reply templates.'
+      },
+      legal: {
+        qs: [
+          'How do you prevent conflicts of interest during new client intake?',
+          'Why must client retainer funds be kept in an IOLTA / trust account instead of the operating account?',
+          'How do you maintain attorney-client privilege when emailing third parties?',
+          'What makes a billing time entry clear, defensible, and ethical?',
+          'How do you organize discovery documents so an attorney can find exhibits in seconds?'
+        ],
+        task: 'Matter Intake & Naming SOP: Design a standardized legal folder structure, file-naming convention, conflict-check intake form fields, and a sample 5-entry billable time log free of vague descriptions.'
+      },
+      hr: {
+        qs: [
+          'Which interview questions are prohibited under EEOC / fair-hiring guidelines?',
+          'How do you move a promising candidate cleanly through an ATS pipeline without ghosting?',
+          'What is the difference between exempt and non-exempt classification basics under FLSA?',
+          'Walk me through your Day 1 onboarding checklist for a new remote hire.',
+          'How do you schedule panel interviews across multiple hiring manager calendars?'
+        ],
+        task: 'Recruiting Pipeline & Onboarding Kit: Draft a 5-stage ATS tracker, 1 candidate rejection email, 1 interview confirmation email with prep notes, and a 10-item remote Day 1 onboarding checklist.'
+      },
+      marketing: {
+        qs: [
+          'What is the difference between a Lead, MQL, and SQL in a CRM?',
+          'How do you troubleshoot a HubSpot or Zapier lead-capture workflow that stopped firing?',
+          'Which UTM parameters do you append to track a paid ad versus an email campaign?',
+          'How do you improve email open and click-through rates without sounding spammy?',
+          'How do you report monthly campaign ROI to a non-technical founder?'
+        ],
+        task: 'Lead Funnel Spec Sheet: Map a 3-step lead magnet funnel (Landing Page -> CRM tag -> 3-email welcome sequence), specify exact UTM naming conventions, and sketch 1 Zapier/HubSpot trigger-action automation.'
+      },
+      ai_automation: {
+        qs: [
+          'How do you decide whether a recurring task should be automated with Zapier/Make or kept human-in-the-loop?',
+          'What privacy rules must you follow before pasting client data into an AI tool?',
+          'Give an example of a prompt structure that produces reliable, repeatable business output.',
+          'How do you document an automation so another VA can maintain it if an API key expires?',
+          'How do you test and catch silent errors in a multi-step webhook or Airtable workflow?'
+        ],
+        task: 'Workflow Automation Blueprint: Document an end-to-end automation (e.g., Typeform submission -> Airtable row -> AI draft summary -> Slack alert) including trigger, fields, failure fallback, and a 1-page maintenance SOP.'
+      },
+      lead_gen: {
+        qs: [
+          'How do you define and verify an Ideal Customer Profile (ICP) before pulling a prospect list?',
+          'What steps protect cold-email domain deliverability (SPF, DKIM, DMARC, warm-up)?',
+          'How do you personalize the first line of a cold email without spending 15 minutes per lead?',
+          'What is a clean follow-up cadence for prospects who do not reply to email #1?',
+          'How do you keep a CRM pipeline clean so bounced or opted-out contacts are never re-emailed?'
+        ],
+        task: 'Outbound Campaign Mini-Pack: Define 1 target B2B ICP, list 5 qualification criteria, write a 3-touch cold email sequence (with short subject lines + clear CTA), and include a 5-column CRM lead tracking template.'
+      }
+    };
+
+    function copyTrackLink(tplId, btn) {
+      const rec = TRACK_STORAGE_MAP.find(t => (t.tplId || t.id) === tplId);
+      const slug = rec ? rec.id : tplId;
+      const url = window.location.origin + window.location.pathname + '#' + slug;
+      copyCertText(url, btn);
+    }
+
+    function updateCardProgress() {
+      TRACK_STORAGE_MAP.forEach(t => {
+        const tid = t.tplId || t.id;
+        const wrap = document.querySelector('[data-progress-for="' + tid + '"]');
+        const badge = document.querySelector('[data-cert-for="' + tid + '"]');
+        const btn = document.querySelector('[data-launch-for="' + tid + '"]');
+        if (!wrap) return;
+        let modsDone = 0;
+        let pct = 0;
+        let certified = false;
+        let started = false;
+        try {
+          const raw = localStorage.getItem(t.key);
+          if (raw) {
+            const s = JSON.parse(raw);
+            if (s && s.quizScores) {
+              modsDone = Object.values(s.quizScores).filter(q => q && q.passed).length;
+            }
+            const lessonsDone = s && s.completedLessons ? Object.values(s.completedLessons).filter(Boolean).length : 0;
+            certified = !!(s && s.finalExam && s.finalExam.passed && s.certId);
+            started = modsDone > 0 || lessonsDone > 0 || certified;
+            pct = certified ? 100 : Math.min(100, Math.round((modsDone / 8) * 100) || (lessonsDone > 0 ? Math.min(95, Math.round((lessonsDone / 32) * 100)) : 0));
+          }
+        } catch (e) {}
+        const lbl = wrap.querySelector('.prog-label');
+        const pEl = wrap.querySelector('.prog-pct');
+        const bar = wrap.querySelector('.prog-bar');
+        if (certified) {
+          if (lbl) lbl.textContent = '✓ Certified (8/8)';
+          if (pEl) pEl.textContent = '100%';
+          if (bar) bar.style.width = '100%';
+          if (badge) badge.textContent = '🏆 Earned';
+          if (btn) btn.textContent = 'View Cert →';
+        } else if (started) {
+          if (lbl) lbl.textContent = modsDone + '/8 modules passed';
+          if (pEl) pEl.textContent = pct + '%';
+          if (bar) bar.style.width = pct + '%';
+          if (badge) badge.textContent = 'In progress';
+          if (btn) btn.textContent = 'Continue →';
+        } else {
+          if (lbl) lbl.textContent = '0/8 modules';
+          if (pEl) pEl.textContent = '0%';
+          if (bar) bar.style.width = '0%';
+          if (badge) badge.textContent = '✓ QR Cert · Free';
+          if (btn) btn.textContent = 'Start Track →';
+        }
+      });
+    }
+
+    function exportProgressBackup() {
+      const data = { app: 'VA Academies Hub', exportedAt: new Date().toISOString(), theme: localStorage.getItem('va_hub_theme') || 'dark', tracks: {} };
+      TRACK_STORAGE_MAP.forEach(t => {
+        const raw = localStorage.getItem(t.key);
+        if (raw) { try { data.tracks[t.key] = JSON.parse(raw); } catch (e) {} }
+      });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'va-academies-hub-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      const msg = document.getElementById('backupStatusMsg');
+      if (msg) msg.innerHTML = '<span class="text-emerald-300 font-bold">✓ Backup file downloaded.</span>';
+    }
+
+    function importProgressBackup(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      const msg = document.getElementById('backupStatusMsg');
+      if (!file) return;
+      const allowedKeys = new Set(TRACK_STORAGE_MAP.map(t => t.key));
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (!parsed || typeof parsed.tracks !== 'object') throw new Error('Invalid backup format');
+          let restored = 0;
+          Object.keys(parsed.tracks).forEach(k => {
+            if (allowedKeys.has(k) && parsed.tracks[k] && typeof parsed.tracks[k] === 'object') {
+              localStorage.setItem(k, JSON.stringify(parsed.tracks[k]));
+              restored++;
+            }
+          });
+          if (parsed.theme === 'light' || parsed.theme === 'dark') {
+            localStorage.setItem('va_hub_theme', parsed.theme);
+          }
+          renderLocalCerts();
+          updateCardProgress();
+          if (msg) msg.innerHTML = '<span class="text-emerald-300 font-bold">✓ Restored ' + restored + ' track(s) cleanly.</span>';
+        } catch (err) {
+          if (msg) msg.innerHTML = '<span class="text-rose-300 font-bold">Invalid backup JSON file. Please pick a file exported from VA Academies Hub.</span>';
+        }
+        ev.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    let activeCategoryFilter = 'all';
+    function applyFilters() {
+      const q = String((document.getElementById('globalSearchInput') || {}).value || '').trim().toLowerCase();
+      let vis = 0;
+      document.querySelectorAll('.track-card').forEach(card => {
+        const id = card.dataset.trackId || '';
+        const catOk = activeCategoryFilter === 'all' || card.dataset.cat === activeCategoryFilter;
+        const hay = (card.textContent + ' ' + (SEARCH_KEYWORDS[id] || '')).toLowerCase();
+        const searchOk = !q || hay.includes(q);
+        const show = catOk && searchOk;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) {
+          card.style.animation = 'none';
+          card.offsetHeight;
+          card.style.setProperty('--stagger', vis++);
+          card.style.animation = '';
+        }
+      });
+      const empty = document.getElementById('noSearchResults');
+      if (empty) empty.classList.toggle('hidden', vis > 0);
+    }
+
+    function openMatcherModal() {
+      document.getElementById('matcherModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMatcherModal() {
+      document.getElementById('matcherModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function runTrackMatcher(ev) {
+      ev.preventDefault();
+      const style = (document.querySelector('input[name="q_style"]:checked') || {}).value || 'client';
+      const tech  = (document.querySelector('input[name="q_tech"]:checked') || {}).value || 'basic';
+      const ind   = (document.querySelector('input[name="q_ind"]:checked') || {}).value || 'admin';
+      const scores = {
+        construction:  (style === 'compliance' ? 2 : style === 'ops' ? 2 : 0) + (tech === 'systems' ? 2 : 1) + (ind === 'admin' ? 3 : 0),
+        executive:     (style === 'client' ? 3 : 1) + (tech === 'basic' ? 2 : 1) + (ind === 'admin' ? 3 : 0),
+        realestate:    (style === 'client' ? 2 : style === 'compliance' ? 2 : 0) + (tech === 'systems' ? 2 : 1) + (ind === 'regulated' ? 3 : 0),
+        medical:       (style === 'compliance' ? 3 : 1) + (tech === 'basic' ? 2 : 1) + (ind === 'regulated' ? 3 : 0),
+        ecommerce:     (style === 'ops' ? 2 : style === 'client' ? 2 : 0) + (tech === 'systems' ? 2 : 1) + (ind === 'growth' ? 3 : 0),
+        bookkeeping:   (style === 'ops' ? 3 : style === 'compliance' ? 2 : 0) + (tech === 'systems' ? 3 : 0) + (ind === 'admin' ? 2 : ind === 'regulated' ? 1 : 0),
+        socialmedia:   (style === 'client' ? 3 : 0) + (tech === 'basic' ? 2 : 1) + (ind === 'growth' ? 3 : 0),
+        legal:         (style === 'compliance' ? 3 : 0) + (tech === 'basic' ? 2 : 1) + (ind === 'regulated' ? 3 : 0),
+        hr:            (style === 'client' ? 2 : style === 'compliance' ? 2 : 0) + (tech === 'systems' ? 2 : 1) + (ind === 'admin' ? 2 : ind === 'regulated' ? 1 : 0),
+        marketing:     (style === 'ops' ? 2 : 1) + (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 0) + (ind === 'growth' ? 3 : 0),
+        ai_automation: (style === 'ops' ? 3 : 0) + (tech === 'auto' ? 4 : 0) + (ind === 'admin' ? 1 : ind === 'growth' ? 1 : 0),
+        lead_gen:      (style === 'client' ? 3 : 0) + (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 0) + (ind === 'growth' ? 3 : 0)
+      };
+      const top2 = TRACK_STORAGE_MAP
+        .map(t => ({ ...t, score: scores[t.tplId || t.id] || 0 }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 2);
+      document.getElementById('matcherResults').innerHTML = top2.map((t, i) => {
+        const tid = t.tplId || t.id;
+        return '<div class="p-3.5 rounded-xl bg-slate-900 border ' + (i === 0 ? 'border-emerald-400/60' : 'border-slate-700') + ' flex items-center justify-between gap-3">'
+          + '<div><div class="text-[10px] font-extrabold uppercase tracking-wider ' + (i === 0 ? 'text-emerald-400' : 'text-slate-400') + '">' + (i === 0 ? 'Best Match' : 'Runner-Up') + '</div>'
+          + '<div class="text-sm font-extrabold text-white">' + escHtml(t.name) + '</div>'
+          + '<div class="text-xs text-slate-400">' + escHtml(t.program) + '</div></div>'
+          + '<button type="button" onclick="closeMatcherModal(); openTrack(\'' + tid + '\');" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer">Start →</button></div>';
+      }).join('');
+    }
+
+    function openPrepModal(tplId) {
+      const rec = TRACK_STORAGE_MAP.find(t => (t.tplId || t.id) === tplId);
+      const pack = PREP_PACK[tplId];
+      if (!rec || !pack) return;
+      document.getElementById('prepTitle').textContent = rec.name + ' — Interview & Mock Task';
+      const qsHtml = pack.qs.map((q, i) => '<li class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800"><span class="font-bold text-amber-300 mr-1.5">' + (i + 1) + '.</span>' + escHtml(q) + '</li>').join('');
+      document.getElementById('prepBody').innerHTML =
+        '<div><div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">5 Common Client Interview Questions</div><ol class="space-y-2">' + qsHtml + '</ol></div>'
+        + '<div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/40">'
+        + '<div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">Mock Client Test Assignment (Portfolio Piece)</div>'
+        + '<p class="text-slate-200 leading-relaxed">' + escHtml(pack.task) + '</p></div>'
+        + '<div class="flex justify-end"><button type="button" onclick="closePrepModal(); openTrack(\'' + tplId + '\');" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer">Open ' + escHtml(rec.name) + ' →</button></div>';
+      document.getElementById('prepModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePrepModal() {
+      document.getElementById('prepModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openFeedbackModal() {
+      document.getElementById('feedbackModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFeedbackModal() {
+      document.getElementById('feedbackModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function getFeedbackText() {
+      const tp = document.getElementById('fbType').value;
+      const tr = document.getElementById('fbTrack').value;
+      const dt = (document.getElementById('fbDetails').value || '').trim();
+      return { title: '[' + tp + '] ' + tr, body: 'Track: ' + tr + '\nType: ' + tp + '\n\nDetails / URL:\n' + (dt || '(add details here)') };
+    }
+    function submitFeedbackIssue() {
+      const fb = getFeedbackText();
+      const url = 'https://github.com/vaacademieshub/va-academies-hub/issues/new?title=' + encodeURIComponent(fb.title) + '&body=' + encodeURIComponent(fb.body);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    function copyFeedbackReport(btn) {
+      const fb = getFeedbackText();
+      copyCertText(fb.title + '\n\n' + fb.body, btn);
+    }
+
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeMyCerts(); closeMatcherModal(); closePrepModal(); closeFeedbackModal(); } });
+    document.addEventListener('click', ev => {
+      if (ev.target && ev.target.id === 'myCertsModal') closeMyCerts();
+      if (ev.target && ev.target.id === 'matcherModal') closeMatcherModal();
+      if (ev.target && ev.target.id === 'prepModal') closePrepModal();
+      if (ev.target && ev.target.id === 'feedbackModal') closeFeedbackModal();
+    });
 
 
     const PF_STORAGE_KEY = 'va_hub_portfolio_v1';
@@ -26712,7 +27382,7 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       const st = getPfState();
       const certs = getEarnedCerts();
       if (!st.name && certs.length && certs[0].name) st.name = certs[0].name;
-      if (currentTrackId && !st.projects.length) st.trackId = currentTrackId;
+      if (currentTrackId && !st.projects.length) { const tm = TRACK_STORAGE_MAP.find(x => x.tplId === currentTrackId || x.id === currentTrackId); if (tm) st.trackId = tm.id; }
       document.getElementById('pfName').value = st.name || '';
       document.getElementById('pfRole').value = st.role || '';
       document.getElementById('pfContact').value = st.contact || '';
@@ -27040,6 +27710,8 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       stage.classList.add('hidden');
       stage.innerHTML = '';
       updateActiveNav('');
+      updateCardProgress();
+      try { if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -27056,6 +27728,9 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       iframe.srcdoc = tpl.textContent.split('@@VA_END_SCRIPT@@').join('</' + 'script').split('@@VA_END_SCRIPT_U@@').join('</' + 'SCRIPT');
       stage.appendChild(iframe);
       updateActiveNav(id);
+      const rec = TRACK_STORAGE_MAP.find(t => (t.tplId || t.id) === id);
+      const slug = rec ? rec.id : id;
+      try { if (window.location.hash !== '#' + slug) history.replaceState(null, '', '#' + slug); } catch (e) {}
       window.scrollTo(0, 0);
     }
 
@@ -27066,24 +27741,23 @@ document.getElementById('lgLabRunBtn')?.addEventListener('click', () => {
       openTrack(next.id);
     }
 
-    // Filter pills with smooth re-stagger animation
+    // Filter pills integrated with Global Search
     document.querySelectorAll('.filter-pill').forEach(pill => {
       pill.addEventListener('click', () => {
-        const cat = pill.dataset.filter;
+        activeCategoryFilter = pill.dataset.filter;
         document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
-        let vis = 0;
-        document.querySelectorAll('.track-card').forEach(card => {
-          const show = cat === 'all' || card.dataset.cat === cat;
-          card.style.display = show ? 'flex' : 'none';
-          if (show) {
-            card.style.animation = 'none';
-            card.offsetHeight; // trigger reflow for smooth replay
-            card.style.setProperty('--stagger', vis++);
-            card.style.animation = '';
-          }
-        });
+        applyFilters();
       });
     });
+
+    // Initial progress render + deep-link hash auto-open (#buildops, #meddesk, #autoai, etc.)
+    function handleHashRoute() {
+      const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      if (raw && HASH_TO_ID[raw]) { openTrack(HASH_TO_ID[raw]); }
+    }
+    window.addEventListener('hashchange', handleHashRoute);
+    updateCardProgress();
+    handleHashRoute();
   </script>
 </body>
 </html>
