@@ -21,3 +21,17 @@
 12. **LeadOps Academy** — Lead Generation & Outbound Sales VA *(New)*
 
 All 12 tracks include interactive practice labs, 80%-gated quizzes, 20-question Final Exams, curated official Resource Libraries, Dark and Light themes, and QR-verified Certificates of Completion with one-click **Copy Verify Link** and **Add to LinkedIn** buttons.
+
+## Direct Course Pages
+- **BuildOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/buildops.html](https://vaacademieshub.github.io/va-academies-hub/courses/buildops.html)
+- **ExecDesk Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/execdesk.html](https://vaacademieshub.github.io/va-academies-hub/courses/execdesk.html)
+- **RealtyOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/realtyops.html](https://vaacademieshub.github.io/va-academies-hub/courses/realtyops.html)
+- **MedDesk Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/meddesk.html](https://vaacademieshub.github.io/va-academies-hub/courses/meddesk.html)
+- **ShopOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/shopops.html](https://vaacademieshub.github.io/va-academies-hub/courses/shopops.html)
+- **LedgerOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/ledgerops.html](https://vaacademieshub.github.io/va-academies-hub/courses/ledgerops.html)
+- **ContentOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/contentops.html](https://vaacademieshub.github.io/va-academies-hub/courses/contentops.html)
+- **LexDesk Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/lexdesk.html](https://vaacademieshub.github.io/va-academies-hub/courses/lexdesk.html)
+- **TalentOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/talentops.html](https://vaacademieshub.github.io/va-academies-hub/courses/talentops.html)
+- **GrowthOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/growthops.html](https://vaacademieshub.github.io/va-academies-hub/courses/growthops.html)
+- **AutoAI Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/autoai.html](https://vaacademieshub.github.io/va-academies-hub/courses/autoai.html)
+- **LeadOps Academy** — [https://vaacademieshub.github.io/va-academies-hub/courses/leadops.html](https://vaacademieshub.github.io/va-academies-hub/courses/leadops.html)
