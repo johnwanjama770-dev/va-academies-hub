@@ -342,18 +342,18 @@
 
 <!-- VA_COURSE_SEO_START -->
 <meta name="description" content="Free, self-paced ExecDesk Academy (Executive VA) training: BLUF executive writing, global time-zone scheduling, travel dossiers, board prep, and SOP hygiene. Includes interactive labs, 80%-gated quizzes, Final Exam, and QR-verified certificate." />
-<link rel="canonical" href="https://vaacademieshub.github.io/va-academies-hub/courses/execdesk.html" />
-<link rel="icon" type="image/jpeg" href="../favicon.jpg" />
+<link rel="canonical" href="https://vaacademieshub.github.io/va-academies-hub/execdesk.html" />
+<link rel="icon" type="image/jpeg" href="favicon.jpg" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="ExecDesk Academy — Free Executive VA Training | VA Academies Hub" />
 <meta property="og:description" content="Free, self-paced ExecDesk Academy (Executive VA) training: BLUF executive writing, global time-zone scheduling, travel dossiers, board prep, and SOP hygiene. Includes interactive labs, 80%-gated quizzes, Final Exam, and QR-verified certificate." />
-<meta property="og:url" content="https://vaacademieshub.github.io/va-academies-hub/courses/execdesk.html" />
+<meta property="og:url" content="https://vaacademieshub.github.io/va-academies-hub/execdesk.html" />
 <meta property="og:image" content="https://vaacademieshub.github.io/va-academies-hub/og-cover.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ExecDesk Academy — Free Executive VA Training | VA Academies Hub" />
 <meta name="twitter:description" content="Free, self-paced ExecDesk Academy (Executive VA) training: BLUF executive writing, global time-zone scheduling, travel dossiers, board prep, and SOP hygiene. Includes interactive labs, 80%-gated quizzes, Final Exam, and QR-verified certificate." />
 <meta name="twitter:image" content="https://vaacademieshub.github.io/va-academies-hub/og-cover.jpg" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "ExecDesk Academy — Executive VA", "description": "Free, self-paced ExecDesk Academy (Executive VA) training: BLUF executive writing, global time-zone scheduling, travel dossiers, board prep, and SOP hygiene. Includes interactive labs, 80%-gated quizzes, Final Exam, and QR-verified certificate.", "provider": {"@type": "Organization", "name": "VA Academies Hub", "sameAs": "https://vaacademieshub.github.io/va-academies-hub/"}, "url": "https://vaacademieshub.github.io/va-academies-hub/courses/execdesk.html", "isAccessibleForFree": true, "educationalCredentialAwarded": "Certificate of Completion", "inLanguage": "en", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "Self-paced"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "ExecDesk Academy — Executive VA", "description": "Free, self-paced ExecDesk Academy (Executive VA) training: BLUF executive writing, global time-zone scheduling, travel dossiers, board prep, and SOP hygiene. Includes interactive labs, 80%-gated quizzes, Final Exam, and QR-verified certificate.", "provider": {"@type": "Organization", "name": "VA Academies Hub", "sameAs": "https://vaacademieshub.github.io/va-academies-hub/"}, "url": "https://vaacademieshub.github.io/va-academies-hub/execdesk.html", "isAccessibleForFree": true, "educationalCredentialAwarded": "Certificate of Completion", "inLanguage": "en", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "Self-paced"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DY7SP4HKY0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DY7SP4HKY0',{anonymize_ip:true});</script>
 <!-- VA_COURSE_SEO_END -->
@@ -3346,35 +3346,64 @@ window.addEventListener('DOMContentLoaded', render);
 <!-- EXECDESK_FIELD_PLAYBOOKS_START -->
 <style>
   #execdesk-field-playbooks {
-    max-width: 1120px;
-    margin: 28px auto 96px;
-    padding: 0 20px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 0 16px 120px;
     font-family: inherit;
-    color: inherit;
+    color: #0f172a;
+    position: relative;
+    z-index: 1;
+  }
+  #execdesk-field-playbooks *,
+  #execdesk-field-playbooks *::before,
+  #execdesk-field-playbooks *::after {
+    box-sizing: border-box;
+  }
+  @media (min-width: 1024px) {
+    #execdesk-field-playbooks {
+      width: auto;
+      margin-left: 16rem;
+      padding: 0 32px 128px;
+    }
   }
   #execdesk-field-playbooks .efp-shell {
+    max-width: 1216px;
+    margin: 0 auto;
     border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 16px;
-    padding: 28px;
-    background: rgba(15, 23, 42, 0.03);
+    padding: 20px;
+    background: #ffffff;
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  }
+  @media (min-width: 640px) {
+    #execdesk-field-playbooks .efp-shell { padding: 28px; }
+  }
+  body.dark #execdesk-field-playbooks,
+  [data-theme="dark"] #execdesk-field-playbooks,
+  html.dark #execdesk-field-playbooks {
+    color: #f1f5f9;
   }
   body.dark #execdesk-field-playbooks .efp-shell,
   [data-theme="dark"] #execdesk-field-playbooks .efp-shell,
   html.dark #execdesk-field-playbooks .efp-shell {
-    background: rgba(15, 23, 42, 0.55);
+    background: #0f172a;
     border-color: rgba(148, 163, 184, 0.28);
+    color: #f1f5f9;
   }
   #execdesk-field-playbooks h2 {
-    font-size: 1.55rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.25;
     margin: 0 0 8px;
     letter-spacing: -0.02em;
   }
   #execdesk-field-playbooks .efp-lead {
     margin: 0 0 20px;
-    opacity: 0.85;
-    line-height: 1.6;
-    font-size: 0.98rem;
+    opacity: 0.88;
+    line-height: 1.65;
+    font-size: 0.96rem;
+    max-width: 78ch;
   }
   #execdesk-field-playbooks .efp-tabs {
     display: flex;
@@ -3383,13 +3412,14 @@ window.addEventListener('DOMContentLoaded', render);
     margin-bottom: 20px;
   }
   #execdesk-field-playbooks .efp-tab {
-    border: 1px solid rgba(148, 163, 184, 0.45);
+    border: 1px solid rgba(100, 116, 139, 0.4);
     background: transparent;
     color: inherit;
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 999px;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease;
   }
@@ -3402,72 +3432,81 @@ window.addEventListener('DOMContentLoaded', render);
     display: none;
     line-height: 1.65;
     font-size: 0.95rem;
+    overflow-wrap: break-word;
   }
   #execdesk-field-playbooks .efp-panel.is-active {
     display: block;
   }
   #execdesk-field-playbooks h3 {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
+    font-weight: 700;
     margin: 22px 0 8px;
   }
   #execdesk-field-playbooks h4 {
     font-size: 0.98rem;
+    font-weight: 700;
     margin: 16px 0 6px;
   }
   #execdesk-field-playbooks .efp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 14px;
     margin: 14px 0 18px;
   }
   #execdesk-field-playbooks .efp-card {
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 12px;
     padding: 14px 16px;
-    background: rgba(148, 163, 184, 0.06);
+    background: rgba(148, 163, 184, 0.08);
   }
   #execdesk-field-playbooks table {
     width: 100%;
     border-collapse: collapse;
     margin: 12px 0 18px;
-    font-size: 0.88rem;
-    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.5;
     display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   #execdesk-field-playbooks th,
   #execdesk-field-playbooks td {
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    padding: 8px 10px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    padding: 10px 12px;
     text-align: left;
     vertical-align: top;
+    min-width: 115px;
   }
   #execdesk-field-playbooks th {
     background: rgba(29, 78, 216, 0.12);
     font-weight: 700;
+    white-space: nowrap;
   }
   #execdesk-field-playbooks pre {
     white-space: pre-wrap;
     word-break: break-word;
-    background: rgba(15, 23, 42, 0.07);
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 10px;
     padding: 12px 14px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.84rem;
-    line-height: 1.5;
+    line-height: 1.55;
     margin: 10px 0 14px;
+    overflow-x: auto;
   }
   body.dark #execdesk-field-playbooks pre,
   [data-theme="dark"] #execdesk-field-playbooks pre,
   html.dark #execdesk-field-playbooks pre {
-    background: rgba(2, 6, 23, 0.55);
+    background: rgba(2, 6, 23, 0.6);
+    color: #e2e8f0;
   }
   #execdesk-field-playbooks .efp-copy-btn {
-    border: 1px solid rgba(148, 163, 184, 0.45);
+    border: 1px solid rgba(100, 116, 139, 0.45);
     background: transparent;
     color: inherit;
     border-radius: 6px;
-    padding: 4px 10px;
+    padding: 5px 11px;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
@@ -3479,6 +3518,23 @@ window.addEventListener('DOMContentLoaded', render);
   }
   #execdesk-field-playbooks li {
     margin-bottom: 6px;
+  }
+  /* Mobile floating dock safety: keep bottom pills compact on narrow screens */
+  @media (max-width: 640px) {
+    #vaProDock {
+      right: 10px !important;
+      left: 10px !important;
+      bottom: 10px !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+      padding: 6px 8px !important;
+    }
+    #vaProDock button {
+      font-size: 11px !important;
+      padding: 6px 8px !important;
+      white-space: nowrap !important;
+    }
   }
 </style>
 
@@ -4064,8 +4120,9 @@ Best,
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   }
   #vaStandaloneBack:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  @media (min-width: 1024px) { #vaStandaloneBack { left: calc(16rem + 16px); } }
 </style>
-<a id="vaStandaloneBack" href="../index.html" aria-label="Back to VA Academies Hub">← All 12 Academies</a>
+<a id="vaStandaloneBack" href="index.html" aria-label="Back to VA Academies Hub">← All 12 Academies</a>
 <script>
   (function(){
     try {
@@ -4077,5 +4134,35 @@ Best,
   })();
 </script>
 <!-- VA_STANDALONE_NAV_END -->
+<!-- VA_RESPONSIVE_POLISH_START -->
+<style>
+  @media (max-width: 640px) {
+    #vaProDock {
+      right: 8px !important;
+      left: 8px !important;
+      bottom: 8px !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+      padding: 6px 8px !important;
+    }
+    #vaProDock button {
+      font-size: 11px !important;
+      padding: 6px 8px !important;
+      white-space: nowrap !important;
+    }
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+  @media (min-width: 1024px) {
+    #vaStandaloneBack { left: calc(16rem + 16px) !important; }
+  }
+  body { padding-bottom: 84px; }
+</style>
+<!-- VA_RESPONSIVE_POLISH_END -->
 </body>
 </html>
