@@ -1044,6 +1044,16 @@
           <a href="autoai.html" onclick="event.preventDefault(); openTrack('ai_automation');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🤖 AutoAI Academy</a>
           <a href="leadops.html" onclick="event.preventDefault(); openTrack('lead_gen');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🎯 LeadOps Academy</a>
       </nav>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold pt-2" style="border-top:1px solid rgba(148,163,184,0.16);margin-top:10px;padding-top:12px;">
+        <a href="inbox-drill.html" class="hover:text-amber-300">⚡ 5-Min Inbox Drill</a>
+        <a href="samples.html" class="hover:text-emerald-300">📁 Sample Packs (12)</a>
+        <a href="about.html" class="hover:text-white">About</a>
+        <a href="faq.html" class="hover:text-white">FAQ</a>
+        <a href="privacy.html" class="hover:text-white">Privacy &amp; Cookies</a>
+        <a href="contact.html" class="hover:text-sky-300">Anonymous Contact</a>
+        <button type="button" onclick="window.__vaOpenCookieBanner && window.__vaOpenCookieBanner()" class="hover:text-amber-300 cursor-pointer">Cookie Settings</button>
+      </div>
 </footer>
     </div>
   </main>
@@ -2528,5 +2538,49 @@
     updateCardProgress();
     handleHashRoute();
   </script>
+
+<style>
+  .va-cookie-bar {
+    position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 9999;
+    max-width: 740px; margin: 0 auto; padding: 13px 16px; border-radius: 14px;
+    background: #0f172a; border: 1px solid rgba(148,163,184,0.38);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+    display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font: 500 12.5px/1.45 system-ui, -apple-system, sans-serif; color: #e2e8f0;
+  }
+  .va-cookie-bar.show { display: flex; }
+  .va-cookie-bar a { color: #38bdf8; text-decoration: underline; }
+  .va-cookie-bar button { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.4); background: #1e293b; color: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .va-cookie-bar button.accept { background: #10b981; border-color: #10b981; color: #022c22; }
+</style>
+<div id="vaCookieBanner" class="va-cookie-bar" role="dialog" aria-label="Cookie Preferences">
+  <div style="flex:1;min-width:220px;"><strong>Privacy &amp; Cookies:</strong> Progress saves locally in your browser. Zero ads. <a href="privacy.html">Privacy Policy</a></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button type="button" onclick="window.__vaSetConsent('essential')">Essential Only</button>
+    <button type="button" class="accept" onclick="window.__vaSetConsent('accepted')">Accept Analytics</button>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'va_hub_consent';
+  window.__vaSetConsent = function(v){
+    try { localStorage.setItem(KEY, v); } catch(e){}
+    var b = document.getElementById('vaCookieBanner');
+    if (b) b.classList.remove('show');
+  };
+  window.__vaOpenCookieBanner = function(){
+    var b = document.getElementById('vaCookieBanner');
+    if (b) b.classList.add('show');
+  };
+  try {
+    if (!localStorage.getItem(KEY)) {
+      window.addEventListener('DOMContentLoaded', function(){
+        var b = document.getElementById('vaCookieBanner');
+        if (b) b.classList.add('show');
+      });
+    }
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
